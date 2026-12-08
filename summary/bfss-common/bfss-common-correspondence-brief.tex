@@ -1,0 +1,508 @@
+% bfss-common.md の主張の根拠となる，Type IIA 超重力理論の D0 ブレーン解と BFSS 行列模型の対応の簡易的なまとめ
+% 組版：このフォルダで latexmk -r ../latexmkrc bfss-common-correspondence-brief.tex
+\documentclass[11pt,a4paper,uplatex,dvipdfmx]{ujarticle}
+\usepackage{note-layout}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\newcommand{\ls}{\ell_\text{s}}
+\newcommand{\gs}{g_\text{s}}
+\newcommand{\gym}{g_\text{YM}}
+\newcommand{\leff}{\lambda_\text{eff}}
+\newcommand{\ea}{\epsilon_{\alpha'}}
+\newcommand{\eg}{\epsilon_{g}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\pagenumbering{arabic}
+
+\begin{center}
+	{\Large Type IIA 超重力理論の D0 ブレーン解と BFSS 行列模型の対応：簡易的なまとめ}
+\end{center}
+
+%========================
+\section{目的と規約}
+\label{sec:intro}
+%========================
+
+主論文 \cite{Dodelson} は，行列模型の固有値の運動を，ブラックホールの近くを運動する probe D0 ブレーンとして解釈する．
+この解釈は，Type IIA 超重力理論の D0 ブレーン解と BFSS 行列模型の対応を前提にする．
+非自明な事は 2 つある．
+第 1 に，重力側のパラメータは BFSS 側より多く，どの組み合わせが対応に残るかである．
+第 2 に，重力側の 2 種類の補正（弦的な補正と量子重力的な補正）が，BFSS 側のどの展開に当たるかである．
+本ノートでは，重力側の解とパラメータ（\ref{sec:sugra} 節），補正を制御する無次元量（\ref{sec:corrections} 節），near-horizon 極限（\ref{sec:limit} 節）を順に述べ，対応表（\ref{sec:dictionary} 節）と代表的なパラメータ領域（\ref{sec:regimes} 節）にまとめる．
+
+本ノートは既知の結果のまとめであり，導出はしない．
+式は文献 \cite{Polchinski,HorowitzStrominger,Peet,IMSY} の標準的な形に従う．
+規約は次のとおりである．
+自然単位系 $\hbar=c=k_\text{B}=1$ を用いる．
+計量は弦の計量（string frame）で，符号は $(-,+,\cdots,+)$ である．
+数係数（$2\pi$ の冪など）は文献の規約に依る．本ノートの係数は IMSY \cite{IMSY} の規約に揃えた．
+\mycomm{補足：本ノートの式どうしの整合（BPS 下限，熱力学第一法則，$\ls$ の約分，文献値 $7.41$ の再現，probe の $v^4/r^7$ 項）は Claude が検算した．原典の式番号との逐一の照合はしていない．}
+
+%========================
+\section{Type IIA 超重力理論の D0 ブレーン解}
+\label{sec:sugra}
+%========================
+
+対応の重力側は，Type IIA 超重力理論の D0 ブレーン解である．
+非自明な事は，解を指定するパラメータが何個あり，物理量がそれらでどう書けるかである．
+本節では，作用と場，理論のスケール，解のパラメータ，代表的な物理量を順に述べる．
+
+\subsection{作用と場}
+
+D0 ブレーン解に関わる場は，dilaton，計量，RR 1-form の 3 つである．
+\begin{align}
+	\phi,\qquad g_{\mu\nu},\qquad C_1
+\end{align}
+Type IIA 超重力理論の他の場（$B_2$，$C_3$，フェルミオン）は，この解では 0 である．
+D0 ブレーンは $C_1$ に電気的に結合する源である．
+これらの場の作用は次である \cite{Polchinski}．
+\begin{align}
+	S_\text{IIA}
+	= \frac{1}{2\kappa^2}\int \dd[10]{x}\sqrt{-g}
+	\lrl{ e^{-2\phi}\lr{R+4\,\partial_\mu\phi\,\partial^\mu\phi} - \frac{1}{2}\abs{F_2}^2 },
+	\qquad
+	2\kappa^2 = (2\pi)^7\ls^8
+	\label{eq:action}
+\end{align}
+ただし $R$ は $g_{\mu\nu}$ のスカラー曲率，$F_2=\dd C_1$，$\abs{F_2}^2=\tfrac{1}{2}F_{\mu\nu}F^{\mu\nu}$ である．
+$\phi$ は漸近値を含む．
+
+\subsection{理論の基本的なスケール}
+
+作用 \eqref{eq:action} に含まれる次元を持つ定数は，弦の長さだけである．
+\begin{align}
+	\ls \equiv \sqrt{\alpha'}
+\end{align}
+ただし $\alpha'$ は Regge 勾配である．
+したがって，全ての次元を持つ量は $\ls$ を単位として測られる．
+
+\subsection{解と，解を特徴づけるパラメータ}
+
+静的で球対称な，電荷を持つブラックホール解（black D0 ブレーン解）は次である \cite{HorowitzStrominger,Peet,IMSY}．
+\begin{align}
+	\dd s^2 &= -H^{-1/2}f\,\dd t^2 + H^{1/2}\lr{\frac{\dd r^2}{f}+r^2\dd\Omega_8^2},
+	\qquad
+	e^{\phi} = \gs H^{3/4},
+	\qquad
+	C_1 = \frac{\coth\beta}{\gs}\lr{H^{-1}-1}\dd t,
+	\notag\\
+	H &= 1+\sinh^2\!\beta\,\lr{\frac{r_0}{r}}^7,
+	\qquad
+	f = 1-\lr{\frac{r_0}{r}}^7
+	\label{eq:solution}
+\end{align}
+ただし $\dd\Omega_8^2$ は単位 $S^8$ の計量，$r_0$ は地平面の位置，$\beta$ は非極限性を表すパラメータである．
+\mycomm{補足：$C_1$ の符号とゲージは文献に依る．}
+
+解を特徴づけるパラメータは次の 3 つである．
+\begin{align}
+	\gs \equiv e^{\phi(\infty)},
+	\qquad
+	M,
+	\qquad
+	N
+\end{align}
+ただし $\gs$ は弦の結合，$M$ は ADM 質量，$N$ は RR 電荷（$S^8$ 上の流束 $\int\star F_2$ を D0 ブレーン 1 つの電荷の単位で測った整数）である．
+解 \eqref{eq:solution} の $(r_0,\beta)$ は，次の 2 式で $(M,N)$ と結ばれる．
+\begin{align}
+	r_0^7\sinh\beta\cosh\beta = 60\pi^3\,\gs N\,\ls^7,
+	\qquad
+	M = \frac{\Omega_8\,r_0^7}{16\pi G_{10}}\lr{8+7\sinh^2\!\beta}
+	\label{eq:charge-mass}
+\end{align}
+ただし $\Omega_8=32\pi^4/105$ は単位 $S^8$ の体積，$G_{10}$ は次の小節の Newton 定数である．
+$\ls$ を単位にとると，独立な無次元のパラメータは 3 つである．
+\begin{align}
+	\gs,\qquad N,\qquad M\ls
+	\label{eq:three-params}
+\end{align}
+
+\subsection{代表的な物理量}
+
+代表的な物理量は，$\ls$ と $(\gs,M,N)$ で書ける．
+Newton 定数と，D0 ブレーン 1 つあたりの質量は次である \cite{Polchinski}．
+\begin{align}
+	G_{10} = 8\pi^6\,\gs^2\,\ls^8,
+	\qquad
+	m_\text{D0} = \frac{1}{\gs\ls}
+	\label{eq:newton}
+\end{align}
+ただし $G_{10}$ は Einstein の計量 $e^{-(\phi-\phi(\infty))/2}g_{\mu\nu}$ での作用の係数 $1/(16\pi G_{10})$ で定める．
+ブラックホール半径は地平面の位置 $r_0$ で，\eqref{eq:charge-mass} を $(r_0,\beta)$ について解いて定まる．
+Hawking 温度と Bekenstein--Hawking エントロピーは次である．
+\begin{align}
+	T_\text{H} = \frac{7}{4\pi\,r_0\cosh\beta},
+	\qquad
+	S_\text{BH} = \frac{\Omega_8\,r_0^8\cosh\beta}{4G_{10}}
+	\label{eq:thermo}
+\end{align}
+
+質量には BPS 下限 $M\geq N m_\text{D0}$ がある．
+極限（$r_0\to 0$，$r_0^7\sinh^2\!\beta$ 固定）で \eqref{eq:charge-mass} は $M=Nm_\text{D0}$ を与える．
+そこで，極限からのずれを表すエネルギーを導入する．
+\begin{align}
+	E \equiv M - N m_\text{D0}
+	\label{eq:energy}
+\end{align}
+極限に近い場合（$\sinh\beta\gg 1$）は，\eqref{eq:charge-mass} と \eqref{eq:thermo} が陽に解ける．
+\begin{align}
+	r_0^7 = \frac{280\pi^3}{3}\,\gs^2\ls^8\,E,
+	\qquad
+	T_\text{H} = \frac{7}{4\pi}\,\frac{r_0^{5/2}}{\sqrt{60\pi^3\,\gs N\,\ls^7}}
+	\label{eq:near-extremal}
+\end{align}
+
+%========================
+\section{弦的な補正と量子重力的な補正}
+\label{sec:corrections}
+%========================
+
+超重力理論の解 \eqref{eq:solution} は，弦理論の古典的かつ低エネルギーの近似である．
+非自明な事は，近似の良さが場所 $r$ に依る事である．
+本節では，2 種類の補正を制御する局所的な無次元パラメータを，前節のパラメータで表す．
+
+弦的な補正（$\alpha'$ 補正）は，弦が点でない事による補正で，局所的な曲率半径と $\ls$ の比で制御される．
+量子重力的な補正（弦のループ補正）は，局所的な弦の結合で制御される．
+それぞれのパラメータを次で定める \cite{IMSY}．
+\begin{align}
+	\ea(r) \equiv \frac{\ls^2}{\rho(r)^2} = \frac{\ls^2}{H^{1/2}r^2},
+	\qquad
+	\eg(r) \equiv e^{2\phi(r)} = \gs^2 H^{3/2}
+	\label{eq:eps}
+\end{align}
+ただし $\rho(r)=H^{1/4}r$ は $S^8$ の半径である．
+超重力理論が良い近似である条件は $\ea\ll 1$ かつ $\eg\ll 1$ である．
+地平面 $r=r_0$ では $H=\cosh^2\!\beta$ なので，次のようになる．
+\begin{align}
+	\ea(r_0) = \frac{\ls^2}{r_0^2\cosh\beta},
+	\qquad
+	\eg(r_0) = \gs^2\cosh^3\!\beta
+\end{align}
+$(r_0,\beta)$ は \eqref{eq:charge-mass} で $(\gs,M,N)$ から定まるので，両者は $(\gs,M,N)$ で書けている．
+先頭の補正の相対的な大きさは，$\alpha'^3R^4$ 項が $\ea^3$，その 1 ループの項が $\eg\,\ea^3$ である \cite{HHNT,Hyakutake}．
+
+%========================
+\section{near-horizon 極限}
+\label{sec:limit}
+%========================
+
+BFSS 行列模型は，D0 ブレーン解の全体ではなく，near-horizon 極限と対応する．
+非自明な事は，3 つのパラメータ \eqref{eq:three-params} のうち何が残るかである．
+本節では，極限の定義，極限での各量の振る舞い，残る無次元量を述べる．
+
+\subsection{極限の定義}
+
+極限で固定する量を導入する \cite{IMSY}．
+\begin{align}
+	\gym^2 \equiv \frac{\gs}{(2\pi)^2\ls^3},
+	\qquad
+	U \equiv \frac{r}{\ls^2},
+	\qquad
+	U_0 \equiv \frac{r_0}{\ls^2},
+	\qquad
+	\lambda \equiv \gym^2 N
+	\label{eq:fixed}
+\end{align}
+ただし $\gym^2$ は D0 ブレーン上のゲージ理論の結合（次元は質量の 3 乗），$U$ は D0 ブレーンの間に張る弦の質量に当たるエネルギー，$\lambda$ は 't Hooft 結合である．
+near-horizon 極限（decoupling 極限）は，$\gym^2$，$N$，$U$，$U_0$ を固定して $\ls\to 0$ とする極限である．
+各量の振る舞いは表 \ref{tab:limit} のとおりである．
+
+\begin{table}[H]
+	\centering\small
+	\caption{near-horizon 極限での各量の振る舞い．}
+	\label{tab:limit}
+	\begin{tabularx}{\textwidth}{llY}
+		\toprule
+		量 & 振る舞い & 意味 \\
+		\midrule
+		$\ls$ & $\to 0$ & 弦の励起状態（質量 $\sim 1/\ls$）が外れる \\
+		$\gs=(2\pi)^2\gym^2\ls^3$ & $\to 0$ & 遠方の弦の結合が消える \\
+		$G_{10}=128\pi^{10}\gym^4\ls^{14}$ & $\to 0$ & 遠方の平坦な領域の重力と切れる \\
+		$m_\text{D0}$，$M$ & $\to\infty$ & 静止質量が外れ，力学が非相対論的になる \\
+		$r_0=\ls^2U_0$ & $\to 0$ & \\
+		$\sinh\beta$ & $\to\infty$ & 独立なパラメータでなくなる．極限に近い解だけが残る \\
+		\midrule
+		$N$ & 固定 & \\
+		$\gs/\ls^3$ & 固定 & $\gym^2$ \\
+		$E=M-Nm_\text{D0}$ & 固定 & BFSS 側のエネルギー \\
+		$T_\text{H}$，$S_\text{BH}$ & 固定 & 式 \eqref{eq:nh-thermo} \\
+		$\ea(r)$，$\eg(r)$ & 固定 & 式 \eqref{eq:nh-eps} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsection{極限で残る解と物理量}
+
+極限では $H$ の中の $1$ が落ち，次の解が残る \cite{IMSY}．
+\begin{align}
+	\dd s^2 &= \ls^2\lrl{ -\frac{U^{7/2}}{\sqrt{d_0\lambda}}\,f\,\dd t^2
+	+ \frac{\sqrt{d_0\lambda}}{U^{7/2}}\lr{\frac{\dd U^2}{f}+U^2\dd\Omega_8^2} },
+	\notag\\
+	e^{\phi} &= (2\pi)^2\gym^2\lr{\frac{d_0\lambda}{U^7}}^{3/4},
+	\qquad
+	f = 1-\lr{\frac{U_0}{U}}^7,
+	\qquad
+	d_0 = 240\pi^5
+	\label{eq:nh-solution}
+\end{align}
+熱力学量は，\eqref{eq:near-extremal} と \eqref{eq:thermo} に \eqref{eq:fixed} を代入して得られる．
+\begin{align}
+	T_\text{H} = \frac{7}{4\pi}\,\frac{U_0^{5/2}}{\sqrt{d_0\lambda}},
+	\qquad
+	E = \frac{3}{4480\pi^7}\,\frac{N^2U_0^7}{\lambda^2},
+	\qquad
+	S_\text{BH} = \frac{1}{1680\pi^6}\sqrt{d_0}\;\frac{N^2U_0^{9/2}}{\lambda^{3/2}}
+	\label{eq:nh-thermo}
+\end{align}
+どの式にも $\ls$ は残らない．
+補正のパラメータ \eqref{eq:eps} も有限に残る．
+それを表すために，エネルギー尺度 $U$ での無次元の有効結合を導入する．
+\begin{align}
+	\leff(U) \equiv \frac{\lambda}{U^3}
+\end{align}
+これを用いると，\eqref{eq:eps} は次のようになる．
+\begin{align}
+	\ea(U) = \frac{1}{\sqrt{d_0\,\leff(U)}},
+	\qquad
+	\eg(U) = \frac{(2\pi)^4 d_0^{3/2}}{N^2}\,\leff(U)^{7/2}
+	\label{eq:nh-eps}
+\end{align}
+すなわち，遠方の結合 $\gs$ は 0 に送られるが，局所的な結合 $\eg$ は $1/N^2$ に比例して有限に残る．
+near-horizon 極限は量子重力的な補正を捨てていない．
+
+\subsection{独立な無次元量}
+
+極限の後，次元を持つ定数は $\lambda$ だけである．
+そこで，$\lambda$ で無次元化した温度を導入する．
+\begin{align}
+	\tilde{T} \equiv \frac{T_\text{H}}{\lambda^{1/3}}
+	\label{eq:Ttilde}
+\end{align}
+独立な無次元量は次の 2 つである．
+\begin{align}
+	N,\qquad \tilde{T}
+	\label{eq:two-params}
+\end{align}
+$\tilde{T}$ の代わりに $\leff(U_0)$ や $E/\lambda^{1/3}$ を用いても良い．\eqref{eq:nh-thermo} から，$\leff(U_0)^{-1}\propto\tilde{T}^{6/5}$ である．
+極限の前の 3 つ \eqref{eq:three-params} のうち，1 つの組み合わせが 0 に送られた．
+それは $\gs N = (2\pi)^2(\lambda^{1/3}\ls)^3$ で，$\lambda^{-1/3}$ を単位として測った弦の長さに当たる．
+残る 2 つを極限の前のパラメータで書くと，$N$ と $(M\ls-N/\gs)/(\gs N)^{1/3}=E/((2\pi)^{2/3}\lambda^{1/3})$ である．
+
+\subsection{BFSS 行列模型}
+
+near-horizon 極限では，$N$ 個の D0 ブレーン上の開弦の理論から弦の励起状態と遠方の閉弦が外れ，BFSS 行列模型が残る \cite{Witten,BFSS,IMSY}．
+導出は文献に譲り，作用だけを記す．
+\begin{align}
+	S_\text{BFSS} = \frac{1}{2\gym^2}\int\dd t\,
+	\Tr\lrl{ \lr{D_tX^i}^2 + \frac{1}{2}\sum_{i,j=1}^{9}\lrl{X^i,X^j}^2
+	+ i\psi^\text{T}D_t\psi + \psi^\text{T}\gamma^i\lrl{X^i,\psi} }
+	\label{eq:bfss}
+\end{align}
+ただし $X^i$（$i=1,\ldots,9$）は $N\times N$ の Hermite 行列，$\psi$ は 16 成分の Majorana--Weyl スピノルを成分とする $N\times N$ の Hermite 行列，$\gamma^i$ は $SO(9)$ のガンマ行列，$D_t=\partial_t-i\lrl{A_t,\,\cdot\,}$，$A_t$ はゲージ場である．
+\mycomm{補足：フェルミオンの項の係数は文献の規約に依る．}
+この規格化では $X^i$ の次元は質量で，対角成分は D0 ブレーンの位置 $r$ と $x=r/(2\pi\ls^2)=U/(2\pi)$ で結ばれる．
+BFSS 側の独立な無次元量は，階数 $N$ と，温度 $T$ から作る $T/\lambda^{1/3}$ の 2 つで，\eqref{eq:two-params} と同数である．
+
+主張の強さは次のとおりである．
+対応は予想であり，証明されていない．
+ただし，$E(T)$ の先頭項と補正項は，BFSS 側の数値計算で確かめられている \cite{AHNT,HHNT,HHIN,Berkowitz}．
+BFSS の原論文 \cite{BFSS} の解釈（光円錐量子化した M 理論．Seiberg \cite{Seiberg}，Sen \cite{Sen} の極限）は，同じ模型に平坦な 11 次元時空を対応させる別の極限であり，本ノートでは扱わない．総説は \cite{Taylor} である．
+
+%========================
+\section{対応表}
+\label{sec:dictionary}
+%========================
+
+前節までで，重力側と BFSS 側の量が出揃った．
+本節では，それらを 3 つの表にまとめる：独立な無次元量（\ref{sec:dict-params} 節），補正と展開（\ref{sec:dict-corr} 節），probe の軌道と固有値の軌道（\ref{sec:dict-probe} 節）．
+
+\subsection{独立な無次元量と，付随する量}
+\label{sec:dict-params}
+
+\begin{table}[H]
+	\centering\small
+	\caption{重力側（near-horizon 極限）と BFSS 側の量の対応．上の 2 行が独立な無次元量である．}
+	\label{tab:params}
+	\begin{tabularx}{\textwidth}{YYY}
+		\toprule
+		重力側 & BFSS 側 & 関係 \\
+		\midrule
+		RR 電荷 $N$ & ゲージ群 $SU(N)$ の階数 $N$ & $N=N$ \\
+		$T_\text{H}/\lambda^{1/3}$ & 無次元の温度 $T/\lambda^{1/3}$ & $T=T_\text{H}$，\eqref{eq:Ttilde} \\
+		\midrule
+		$\gs/((2\pi)^2\ls^3)$ & 結合 $\gym^2$ & \eqref{eq:fixed} \\
+		$M-Nm_\text{D0}$ & エネルギー $E$ & \eqref{eq:energy}，\eqref{eq:nh-thermo} \\
+		$S_\text{BH}$ & 熱力学的エントロピー $S$ & \eqref{eq:nh-thermo} \\
+		漸近的な時間 $t$ & 時間 $t$ & $t=t$ \\
+		$\ls$，$\gs$，$G_{10}$，$M$ の単独の値 & 無し & 極限で $0$ か $\infty$（表 \ref{tab:limit}） \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsection{補正と展開}
+\label{sec:dict-corr}
+
+地平面での補正の大きさは，\eqref{eq:nh-eps} と $\leff(U_0)^{-1}\propto\tilde{T}^{6/5}$ から次のようになる．
+\begin{align}
+	\ea(U_0) \propto \tilde{T}^{3/5},
+	\qquad
+	\eg(U_0) \propto \frac{\tilde{T}^{-21/5}}{N^2}
+	\label{eq:eps-horizon}
+\end{align}
+これを BFSS 側の展開と対応させたものが表 \ref{tab:corr} である．
+
+\begin{table}[H]
+	\centering\small
+	\caption{重力側の補正と BFSS 側の展開の対応．}
+	\label{tab:corr}
+	\begin{tabularx}{\textwidth}{YlYY}
+		\toprule
+		重力側の補正 & 制御するパラメータ & BFSS 側の展開 & 熱力学での現れ方 \\
+		\midrule
+		弦的な補正（$\alpha'$ 補正） & $\ea\propto\leff^{-1/2}$ & 't Hooft 結合の逆冪の展開（強結合展開）．熱平衡では $\tilde{T}$ の正の冪 & 相対的に $\ea^3\propto\tilde{T}^{9/5}$ \cite{HHNT} \\
+		量子重力的な補正（弦のループ） & $\eg\propto\leff^{7/2}/N^2$ & $1/N^2$ 展開（large-$N$ 展開，genus 展開） & 相対的に $\eg\,\ea^3\propto\tilde{T}^{-12/5}/N^2$ \cite{HHIN,Hyakutake} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+エネルギーの展開の形は次である \cite{HHNT,HHIN,Berkowitz}．
+\begin{align}
+	\frac{E}{N^2\lambda^{1/3}}
+	= c_0\,\tilde{T}^{14/5}\lr{1+c_1\,\tilde{T}^{9/5}+\cdots}
+	+ \frac{c_2\,\tilde{T}^{2/5}}{N^2}+\cdots,
+	\qquad
+	c_0 = \frac{3}{4480\pi^7}\lr{\frac{4\pi}{7}}^{14/5}d_0^{7/5} \simeq 7.41
+\end{align}
+ただし $c_1$，$c_2$ は数係数である．$c_0$ は \eqref{eq:nh-thermo} から従う．
+注意すべき事は，2 つの展開が完全には分離しない事である．
+$\eg$ は $1/N^2$ だけでなく $\leff$ にも依るので，$1/N^2$ 展開の各次数の係数は $\tilde{T}$ の関数になる．
+
+\subsection{probe の軌道と固有値の軌道}
+\label{sec:dict-probe}
+
+D0 ブレーンの 1 つを残りから遠く離すと，重力側では probe，BFSS 側では行列のブロック分解になる \cite{DKPS,BBPT,MaldacenaProbe1,MaldacenaProbe2,IKLL}．
+BFSS 側の分解を次のように書く．
+\begin{align}
+	X^i = \begin{pmatrix} x^i_{11} & x^i_{1j} \\ x^i_{j1} & \hat{X}^i \end{pmatrix}
+\end{align}
+ただし $x^i_{11}$ は離れた対角成分，$\hat{X}^i$ は残りの $(N-1)\times(N-1)$ のブロック，$x^i_{1j}$（$j=2,\ldots,N$）は両者を結ぶ非対角成分である．
+対応は表 \ref{tab:probe} のとおりである．
+
+\begin{table}[H]
+	\centering\small
+	\caption{重力側の probe の軌道と，BFSS 側の固有値の軌道の対応．}
+	\label{tab:probe}
+	\begin{tabularx}{\textwidth}{YY}
+		\toprule
+		重力側 & BFSS 側 \\
+		\midrule
+		probe D0 ブレーンの位置 $r$ & 離れた対角成分（固有値）$x_{11}=r/(2\pi\ls^2)$ \\
+		ブラックホールを作る $N-1$ 個の D0 ブレーン & 熱的な状態にある残りのブロック $\hat{X}$．その対角成分 $x_{jj}$ \\
+		probe とブラックホールの間に張る開弦．質量は $r/(2\pi\ls^2)$ & 非対角成分 $x_{1j}$．振動数は $\abs{x_{11}-x_{jj}}$ \\
+		背景 \eqref{eq:nh-solution} の中の probe の作用（DBI 項と Chern--Simons 項） & 非対角成分を積分して得る，$x_{11}$ の有効作用 \\
+		probe の測地線的な軌道 $r(t)$ & 有効ポテンシャルの中の固有値の軌道 $x_{11}(t)$ \\
+		極限的な背景で静的な力が 0 & 平坦方向（可換な配位）．超対称性による相殺 \\
+		非極限的な背景で probe が地平面へ落ちる & 固有値が熱的なブロックに引かれ，非対角成分が励起して吸収される \\
+		D0 ブレーンの放出（Hawking 放射） & 固有値が平坦方向へ逃げる過程 \cite{Dodelson} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+重力側の probe の作用は，動径方向の運動に限ると次である．
+\begin{align}
+	L_\text{probe}
+	= -\frac{N\,U^7}{(2\pi)^2 d_0\,\lambda^2}
+	\lrl{ \sqrt{f-\frac{d_0\lambda}{U^7}\frac{\dot{U}^2}{f}} - 1 }
+	\label{eq:probe}
+\end{align}
+\mycomm{補足：\eqref{eq:probe} は，D0 ブレーンの作用 $-\ls^{-1}\int\dd t\,e^{-\phi}\sqrt{-g_{tt}-g_{rr}\dot{r}^2}+\ls^{-1}\int C_1$ に \eqref{eq:nh-solution} を代入して Claude が求めた．}
+$\lambda$ を固定すると作用は $N$ に比例する．したがって large $N$ で probe の軌道は古典的になる．
+検算として，極限的な背景（$f=1$）で $\dot{U}$ について展開し，$x=U/(2\pi)$ で書く．
+\begin{align}
+	L_\text{probe} = \frac{\dot{x}^2}{2\gym^2} + \frac{15}{16}\,\frac{N\,\dot{x}^4}{x^7} + \cdots
+\end{align}
+第 1 項は \eqref{eq:bfss} の運動項に，第 2 項は BFSS 側で非対角成分を 1 ループで積分した有効作用に一致する \cite{DKPS,BBPT}．
+
+%========================
+\section{代表的なパラメータ領域}
+\label{sec:regimes}
+%========================
+
+対応の両側で，どの記述が使えるかは $(N,\tilde{T})$ の領域に依る．
+非自明な事は，重力側が古典的になる領域と，BFSS 側が古典的になる領域が逆である事である．
+本節では，\eqref{eq:eps-horizon} から領域の境界を定め，各領域の解釈を表にまとめる．
+
+超重力理論が使える条件 $\ea(U_0)\ll 1$，$\eg(U_0)\ll 1$ は，\eqref{eq:eps-horizon} から次である \cite{IMSY}．
+\begin{align}
+	N^{-10/21} \ll \tilde{T} \ll 1
+\end{align}
+各領域の解釈は表 \ref{tab:regimes} のとおりである．
+
+\begin{table}[H]
+	\centering\small
+	\caption{代表的なパラメータ領域と，両側の解釈．}
+	\label{tab:regimes}
+	\begin{tabularx}{\textwidth}{p{0.2\textwidth}YY}
+		\toprule
+		領域 & BFSS 側 & 重力側 \\
+		\midrule
+		't Hooft 極限：$N\to\infty$，$\tilde{T}$ 固定 & planar 極限．$1/N^2$ 補正が落ちる & 弦のループが落ちる（$\eg\to 0$）．古典的な弦理論 \\
+		\midrule
+		高温：$\tilde{T}\gg 1$ & 弱結合．フェルミオンと 0 でない松原振動数のモードが外れ，ボソン的な行列の古典統計力学になる．量子補正は $\lambda/T^3$ で制御され，半古典的な描像が成り立つ．$E\propto N^2T$ \cite{KNT} & $\ea\gg 1$．曲率が弦のスケールを超え，超重力理論は使えない．弦のスケールのブラックホール \cite{Dodelson} \\
+		中間：$\tilde{T}\sim 1$ & 強結合．数値計算で調べる．高温と低温は相転移無しに繋がる \cite{AHNT} & $\ea\sim 1$．弦的な補正が全次数で効く \\
+		低温：$N^{-10/21}\ll\tilde{T}\ll 1$ & 強結合の量子系．$E\propto N^2\lambda^{1/3}\tilde{T}^{14/5}$ & Type IIA 超重力理論の black D0 ブレーン解．古典重力による半古典的な描像が成り立つ．補正は表 \ref{tab:corr} \\
+		極低温：$\tilde{T}\lesssim N^{-10/21}$ & 強結合の量子系 & $\eg\gtrsim 1$．Type IIA の摂動は使えず，11 次元の M 理論に持ち上げて記述する \cite{IMSY} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+主論文 \cite{Dodelson} との関係を注意する．
+主論文の数値計算は高温の領域で行われ，模型はボソン的でゲージ化されておらず，質量項を持つ \cite{MaldacenaMilekhin,Dodelson}．
+その領域では表 \ref{tab:regimes} のとおり超重力理論の幾何は使えない．
+したがって，表 \ref{tab:probe} の幾何的な対応（測地線，地平面）を主論文の計算に当てはめる事は類推であり，対応から導かれた事ではない．
+
+%========================
+\section{まとめ}
+\label{sec:summary}
+%========================
+
+本ノートの内容をまとめる．
+\begin{enumerate}
+	\item 重力側は場 $(\phi,g_{\mu\nu},C_1)$ の作用 \eqref{eq:action} の解 \eqref{eq:solution} で，スケールは $\ls$，パラメータは $(\gs,M,N)$ である
+	\item near-horizon 極限は $\ls\to 0$ で $\gym^2=\gs/((2\pi)^2\ls^3)$，$N$，$E$ を固定する．独立な無次元量は $(N,\tilde{T})$ の 2 つが残り，BFSS 行列模型 \eqref{eq:bfss} のそれと一致する
+	\item 弦的な補正は 't Hooft 結合の逆冪の展開に，量子重力的な補正は $1/N^2$ 展開に対応する
+	\item probe D0 ブレーンの軌道は，残りと離れた固有値の，有効ポテンシャルの中の軌道に対応する
+	\item 重力側が古典的になるのは低温 $N^{-10/21}\ll\tilde{T}\ll 1$，BFSS 側が古典的になるのは高温 $\tilde{T}\gg 1$ である
+\end{enumerate}
+結論の強さは次のとおりである．
+1，2 の式は標準的な文献の結果である．
+3，4，5 は対応（予想）の内容であり，3 と 5 の低温側は数値計算で確かめられている．
+
+\begin{thebibliography}{99}
+	\bibitem{Dodelson} M.~Dodelson, H.~W.~Lin, H.~Xie, J.~Yeh, ``Matrix scattering and the black hole interior,'' arXiv:2610.31700.
+	\bibitem{Polchinski} J.~Polchinski, \textit{String Theory, Vol.~2: Superstring Theory and Beyond}, Cambridge University Press (1998). 12 章（Type II 超重力理論の作用），13 章（D ブレーンの張力）．
+	\bibitem{HorowitzStrominger} G.~T.~Horowitz, A.~Strominger, ``Black strings and $p$-branes,'' Nucl.\ Phys.\ B \textbf{360} (1991) 197.
+	\bibitem{Peet} A.~W.~Peet, ``TASI lectures on black holes in string theory,'' arXiv:hep-th/0008241.
+	\bibitem{IMSY} N.~Itzhaki, J.~M.~Maldacena, J.~Sonnenschein, S.~Yankielowicz, ``Supergravity and the large $N$ limit of theories with sixteen supercharges,'' Phys.\ Rev.\ D \textbf{58} (1998) 046004, arXiv:hep-th/9802042.
+	\bibitem{Witten} E.~Witten, ``Bound states of strings and $p$-branes,'' Nucl.\ Phys.\ B \textbf{460} (1996) 335, arXiv:hep-th/9510135.
+	\bibitem{BFSS} T.~Banks, W.~Fischler, S.~H.~Shenker, L.~Susskind, ``M theory as a matrix model: A conjecture,'' Phys.\ Rev.\ D \textbf{55} (1997) 5112, arXiv:hep-th/9610043.
+	\bibitem{Seiberg} N.~Seiberg, ``Why is the matrix model correct?,'' Phys.\ Rev.\ Lett.\ \textbf{79} (1997) 3577, arXiv:hep-th/9710009.
+	\bibitem{Sen} A.~Sen, ``D0 branes on $T^n$ and matrix theory,'' Adv.\ Theor.\ Math.\ Phys.\ \textbf{2} (1998) 51, arXiv:hep-th/9709220.
+	\bibitem{Taylor} W.~Taylor, ``M(atrix) theory: Matrix quantum mechanics as a fundamental theory,'' Rev.\ Mod.\ Phys.\ \textbf{73} (2001) 419, arXiv:hep-th/0101126.
+	\bibitem{DKPS} M.~R.~Douglas, D.~Kabat, P.~Pouliot, S.~H.~Shenker, ``D-branes and short distances in string theory,'' Nucl.\ Phys.\ B \textbf{485} (1997) 85, arXiv:hep-th/9608024.
+	\bibitem{BBPT} K.~Becker, M.~Becker, J.~Polchinski, A.~Tseytlin, ``Higher order graviton scattering in M(atrix) theory,'' Phys.\ Rev.\ D \textbf{56} (1997) 3174, arXiv:hep-th/9706072.
+	\bibitem{MaldacenaProbe1} J.~M.~Maldacena, ``Probing near extremal black holes with D-branes,'' Phys.\ Rev.\ D \textbf{57} (1998) 3736, arXiv:hep-th/9705053.
+	\bibitem{MaldacenaProbe2} J.~M.~Maldacena, ``Branes probing black holes,'' Nucl.\ Phys.\ Proc.\ Suppl.\ \textbf{68} (1998) 17, arXiv:hep-th/9709099.
+	\bibitem{IKLL} N.~Iizuka, D.~Kabat, G.~Lifschytz, D.~A.~Lowe, ``Probing black holes in non-perturbative gauge theory,'' Phys.\ Rev.\ D \textbf{65} (2002) 024012, arXiv:hep-th/0108006.
+	\bibitem{KNT} N.~Kawahara, J.~Nishimura, S.~Takeuchi, ``High temperature expansion in supersymmetric matrix quantum mechanics,'' JHEP \textbf{12} (2007) 103, arXiv:0710.2188.
+	\bibitem{AHNT} K.~N.~Anagnostopoulos, M.~Hanada, J.~Nishimura, S.~Takeuchi, ``Monte Carlo studies of supersymmetric matrix quantum mechanics with sixteen supercharges at finite temperature,'' Phys.\ Rev.\ Lett.\ \textbf{100} (2008) 021601, arXiv:0707.4454.
+	\bibitem{HHNT} M.~Hanada, Y.~Hyakutake, J.~Nishimura, S.~Takeuchi, ``Higher derivative corrections to black hole thermodynamics from supersymmetric matrix quantum mechanics,'' Phys.\ Rev.\ Lett.\ \textbf{102} (2009) 191602, arXiv:0811.3102.
+	\bibitem{HHIN} M.~Hanada, Y.~Hyakutake, G.~Ishiki, J.~Nishimura, ``Holographic description of quantum black hole on a computer,'' Science \textbf{344} (2014) 882, arXiv:1311.5607.
+	\bibitem{Hyakutake} Y.~Hyakutake, ``Quantum near-horizon geometry of a black 0-brane,'' PTEP \textbf{2014} (2014) 033B04, arXiv:1311.7526.
+	\bibitem{Berkowitz} E.~Berkowitz, E.~Rinaldi, M.~Hanada, G.~Ishiki, S.~Shimasaki, P.~Vranas, ``Precision lattice test of the gauge/gravity duality at large $N$,'' Phys.\ Rev.\ D \textbf{94} (2016) 094501, arXiv:1606.04951.
+	\bibitem{MaldacenaMilekhin} J.~Maldacena, A.~Milekhin, ``To gauge or not to gauge?,'' JHEP \textbf{04} (2018) 084, arXiv:1802.00428.
+\end{thebibliography}
+
+\end{document}

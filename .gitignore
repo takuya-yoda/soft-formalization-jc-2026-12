@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+# 道具が作り直す中間物
+out/slides/build/
+# 添付の組版の中間物
+summary/**/*.aux
+summary/**/*.log
+summary/**/*.dvi
+summary/**/*.fls
+summary/**/*.fdb_latexmk
+summary/**/*.synctex.gz
+summary/**/*.out

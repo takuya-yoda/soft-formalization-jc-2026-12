@@ -1,0 +1,349 @@
+% quartic-oscillator-analytic-continuation.md の主張の導出
+% 組版：このフォルダで latexmk -r ../latexmkrc quartic-oscillator-analytic-continuation.tex
+\documentclass[11pt,a4paper,uplatex,dvipdfmx]{ujarticle}
+\usepackage{note-layout}
+
+\DeclareMathOperator*{\Resi}{Res}
+
+\begin{document}
+\pagenumbering{arabic}
+
+%========================
+\section{設定と問題}
+\label{sec:setup}
+%========================
+
+quartic oscillator の相関関数 $C(t)$ は，実の時刻 $t$ では軌道の平均として定義される．
+この $C(t)$ が複素時間のどこで発散するかを知りたい．
+非自明な事は 2 つある．
+第 1 に，$C(t)$ を定義する積分は，$t$ の虚部が大きくなると $C(t)$ の解析接続を与えなくなる事である．
+第 2 に，個々の軌道の極は位相 $t_\ast$ とともに複素平面を連続に動くのに，平均した $C(t)$ の特異点は孤立した極になる事である．
+本節では，用いる既存の結果と，解くべき問題を定める．
+
+\paragraph{用いる既存の結果}
+ブロック \texttt{quartic-oscillator-solution} から，エネルギー $E>0$ の古典解 $q(E,t_\ast;t)$ の次の性質を用いる．
+\begin{description}
+	\item[(S1) 並進] $q(E,t_\ast;t)$ は $t-t_\ast$ だけの関数である．すなわち次が成り立つ．
+	\begin{align}
+		q(E,t_\ast;t) = q(E,0;\,t-t_\ast)
+		\label{eq:S1}
+	\end{align}
+	\item[(S2) 周期と実性] $q(E,0;t)$ は周期 $T(E)$ を持ち，$t$ の実軸上で実数値を取る．
+	\item[(S3) 極] $q(E,0;t)$ は $t$ の複素平面全体で有理型である．極は次の点に限られ，全て 1 位である．
+	\begin{align}
+		t_{n,m}(0) = \frac{T(E)}{2}\Bigl[n + \Bigl(m+\frac12\Bigr)i\Bigr],
+		\qquad n,m\in\myint
+		\label{eq:S3}
+	\end{align}
+	(S1) から，$q(E,t_\ast;t)$ の極は $t_{n,m}(t_\ast)=t_\ast+t_{n,m}(0)$ である．
+	\item[(S4) 留数] 極 $t_{n,m}(t_\ast)$ での留数は次である．
+	\begin{align}
+		A_{n,m} \equiv \Resi_{t=t_{n,m}(t_\ast)} q(E,t_\ast;t) = -i\sqrt{2}\,(-1)^{n+m}
+		\label{eq:S4}
+	\end{align}
+	$A_{n,m}$ は $E$ と $t_\ast$ に依らない．
+\end{description}
+(S1)--(S3) は同ブロックの主張である．(S4) は同ブロックの手計算ノートの留数の式である．
+
+ブロック \texttt{quartic-oscillator-correlator} から，相関関数の定義を用いる．
+\begin{align}
+	C(t)
+	= \frac{1}{T(E)}\int_0^{T(E)}\dd{t_\ast}\, q(E,t_\ast;t)\,q(E,t_\ast;0)
+	\label{eq:C-def}
+\end{align}
+この定義は実の $t$ に対する物である．
+複素の $t$ に対しては，\eqref{eq:C-def} の右辺の積分そのものと，$C(t)$ の解析接続を区別する必要がある．
+そこで，右辺の積分に別の記号を与える．
+\begin{align}
+	F(t) \equiv \frac{1}{T(E)}\int_0^{T(E)}\dd{t_\ast}\, q(E,t_\ast;t)\,q(E,t_\ast;0),
+	\qquad t\in\mathbb{C}
+	\label{eq:F-def}
+\end{align}
+ただし $t_\ast$ の積分路は実軸上の区間 $[0,T(E)]$ である．
+$F(t)$ は積分路の上に被積分関数の極が無い $t$ で定義される．
+実の $t$ では $C(t)=F(t)$ である．
+
+\paragraph{問題}
+問題は次の 3 つである．
+\begin{enumerate}
+	\item $C(t)$ を複素の $t$ へ解析接続し，$F(t)$ との関係を求める（\ref{sec:strip} 節，\ref{sec:deform} 節）
+	\item $C(t)$ の特異部分を，複素化された軌道 $q(E,t_\ast;t)$ で表す（\ref{sec:deform} 節）
+	\item $C(t)$ の極の位置と位数を求める（\ref{sec:poles} 節）
+\end{enumerate}
+仮定は，(S1)--(S4) と \eqref{eq:C-def} である．
+道具は，複素解析の共通認識（Cauchy の積分定理，留数定理，一致の定理）である．
+以下では $\mathrm{Im}\,t>0$ を扱い，$\mathrm{Im}\,t<0$ は \ref{sec:poles} 節の最後で複素共役から得る．
+
+
+
+%========================
+\section{定義の積分が解析的な範囲}
+\label{sec:strip}
+%========================
+
+本節では，$F(t)$ が $t$ の解析関数になる範囲を定める．
+$F(t)$ の解析性を壊すのは，被積分関数の極が積分路を横切る事だけである．
+そこで，被積分関数の極を $t_\ast$ の平面で調べる．
+
+被積分関数は 2 つの因子の積である．(S1) と (S3) から，それぞれの因子の $t_\ast$ についての極は次である．
+\begin{align}
+	q(E,t_\ast;t)\ \text{の極}&:\quad t_\ast = t - t_{n,m}(0)
+	\label{eq:moving-poles}
+	\\
+	q(E,t_\ast;0)\ \text{の極}&:\quad t_\ast = -\,t_{n',m'}(0)
+	\label{eq:fixed-poles}
+\end{align}
+\eqref{eq:moving-poles} の極は $t$ とともに動くので，動く極と呼ぶ．
+\eqref{eq:fixed-poles} の極は $t$ に依らないので，動かない極と呼ぶ．
+\eqref{eq:S3} から，それぞれの虚部は次である．
+\begin{align}
+	\mathrm{Im}\bigl[t - t_{n,m}(0)\bigr] = \mathrm{Im}\,t - \frac{T(E)}{4}(2m+1),
+	\qquad
+	\mathrm{Im}\bigl[-t_{n',m'}(0)\bigr] = -\frac{T(E)}{4}(2m'+1)
+	\label{eq:pole-heights}
+\end{align}
+動かない極は実軸上に無い．
+動く極が実軸上に来るのは，$\mathrm{Im}\,t$ が $T(E)/4$ の奇数倍の時である．
+したがって，$F(t)$ は次の帯のそれぞれの中で解析的である．
+\begin{align}
+	\frac{T(E)}{4}(2j-1) < \mathrm{Im}\,t < \frac{T(E)}{4}(2j+1),
+	\qquad j\in\myint
+	\label{eq:strips}
+\end{align}
+ただし $j$ は帯の番号である．
+$j=0$ の帯は実軸を含む．この帯では $F(t)$ は解析的で，実軸上で $C(t)$ に一致する．
+ゆえに，$j=0$ の帯では $C(t)$ の解析接続は $F(t)$ である．
+図 \ref{fig:contour}(a) がこの状況である．
+
+$j\neq 0$ の帯でも $F(t)$ は解析的である．
+しかし，$j=0$ の帯の $F(t)$ とは帯の境界で繋がっていない．境界では動く極が積分路の上に来て，$F(t)$ が定義されないからである．
+したがって，$j\neq 0$ の帯で $F(t)$ が $C(t)$ の解析接続である保証は無い．
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{quartic-oscillator-analytic-continuation-contour.png}
+	\caption{
+		$t_\ast$ の平面での被積分関数の極と積分路．
+		×印は動かない極 \eqref{eq:fixed-poles}，丸印は動く極 \eqref{eq:moving-poles}（塗りは $m\geq 0$，白抜きは $m\leq -1$），矢印は $\mathrm{Im}\,t$ を増やした時に動く極が進む向き，太線は積分路である．
+		破線は積分区間の端 $\mathrm{Re}\,t_\ast=0,\,T(E)$ である．
+		(a) $j=0$ の帯．積分路は実軸上の区間である．
+		(b) $j=1$ の帯．$m=0$ の動く極が実軸を越え，積分路はその極を回り込む．
+		(c) $t\to\tfrac{T(E)}{2}(1+i)$．回り込んだ積分路が，動く極と動かない極に挟まれる．
+	}
+	\label{fig:contour}
+\end{figure}
+
+
+
+%========================
+\section{積分路の変形}
+\label{sec:deform}
+%========================
+
+本節では，問題 1 と問題 2 を解く．
+前節で見たように，$\mathrm{Im}\,t$ を増やすと動く極が実軸上の積分路に当たる．
+解析接続を続けるには，極が当たる前に積分路を変形して極を避ければよい．
+非自明な事は，変形した積分路の上の積分と $F(t)$ との差である．
+手順は次のとおりである．
+まず，積分路を変形できる根拠を述べる．
+次に，どの動く極が積分路を横切るかを数える．
+最後に，変形した積分路を実軸上の区間と極の周りの小円に分け，留数定理で差を求める．
+
+\paragraph{変形の根拠}
+(S1) と (S2) から，被積分関数は $t_\ast$ について周期 $T(E)$ を持つ．
+したがって，$t_\ast$ の積分は，$t_\ast$ と $t_\ast+T(E)$ を同一視した円筒を 1 周する閉路の積分である．
+Cauchy の積分定理から，閉路を極を横切らずに変形しても，積分の値は変わらない．
+ゆえに，動く極を避けるように閉路を連続に変形し続ける限り，積分は $t$ の解析関数であり，$C(t)$ の解析接続を与える．
+
+\paragraph{横切る極}
+\eqref{eq:pole-heights} から，$\mathrm{Im}\,t$ を増やすと動く極は全て上へ動く．
+$m\geq 0$ の動く極は，$\mathrm{Im}\,t=0$ で実軸の下にあり，$\mathrm{Im}\,t=\tfrac{T(E)}{4}(2m+1)$ で実軸を下から上へ越える．
+$m\leq -1$ の動く極は，初めから実軸の上にあり，積分路に近づかない．
+したがって，$j\geq 1$ の帯で実軸を越えている動く極は $m=0,1,\dots,j-1$ の物である．
+\eqref{eq:S3} から，動く極の実部の間隔は $T(E)/2$ である．ゆえに，円筒の 1 周期に入る動く極は，各 $m$ について $n=0,1$ の 2 個である．
+以上から，$j$ 番目の帯で積分路を横切った動く極は，$n\in\{0,1\}$，$m\in\{0,\dots,j-1\}$ の $2j$ 個である．
+
+\paragraph{変形した積分路の分解}
+動く極が実軸を越える時，積分路はその極の上側へ押し上げられる．図 \ref{fig:contour}(b) がこの状況である．
+変形した積分路は，実軸上の区間と，実軸から各極へ伸びて極を回り込む細い路の和である．
+細い路の往きと還りは向きが逆で，被積分関数は 1 価なので，両者の寄与は打ち消す．
+残るのは，極を囲む小円である．
+積分路は実軸を左から右へ進み，極の上を通る．ゆえに，小円の向きは時計回りである．
+留数定理から，時計回りの小円の寄与は留数の $-2\pi i$ 倍である．
+したがって，$j\geq 1$ の帯で次が成り立つ．
+\begin{align}
+	C(t)
+	= F(t)
+	- \frac{2\pi i}{T(E)}\sum_{n=0}^{1}\sum_{m=0}^{j-1}
+	\Resi_{t_\ast=t-t_{n,m}(0)}\bigl[q(E,t_\ast;t)\,q(E,t_\ast;0)\bigr]
+	\label{eq:C-residue-form}
+\end{align}
+
+\paragraph{留数}
+\eqref{eq:C-residue-form} の留数を求める．
+(S3) と (S4) から，動く極の近くで第 1 の因子は次のように振る舞う．
+\begin{align}
+	q(E,t_\ast;t)
+	\simeq \frac{A_{n,m}}{t-t_{n,m}(t_\ast)}
+	= \frac{A_{n,m}}{t-t_\ast-t_{n,m}(0)}
+	= \frac{-A_{n,m}}{t_\ast-\bigl(t-t_{n,m}(0)\bigr)}
+	\label{eq:first-factor}
+\end{align}
+すなわち，$t_\ast$ についての留数は $-A_{n,m}$ である．
+第 2 の因子は，動かない極と重ならない限り，この点で正則である．(S1) から，その値は次である．
+\begin{align}
+	q\bigl(E,\,t-t_{n,m}(0);\,0\bigr) = q\bigl(E,0;\,t_{n,m}(0)-t\bigr)
+	\label{eq:second-factor}
+\end{align}
+\eqref{eq:first-factor} と \eqref{eq:second-factor} から，留数は次である．
+\begin{align}
+	\Resi_{t_\ast=t-t_{n,m}(0)}\bigl[q(E,t_\ast;t)\,q(E,t_\ast;0)\bigr]
+	= -A_{n,m}\,q\bigl(E,0;\,t_{n,m}(0)-t\bigr)
+	\label{eq:residue-integrand}
+\end{align}
+
+\paragraph{結果}
+\eqref{eq:residue-integrand} を \eqref{eq:C-residue-form} に代入して，問題 1 と問題 2 の答えを得る．
+\begin{align}
+	C(t)
+	&= F(t)
+	+ \frac{2\pi i}{T(E)}\sum_{n=0}^{1}\sum_{m=0}^{j-1}
+	A_{n,m}\,q\bigl(E,0;\,t_{n,m}(0)-t\bigr),
+	\notag\\
+	&\qquad
+	\frac{T(E)}{4}(2j-1) < \mathrm{Im}\,t < \frac{T(E)}{4}(2j+1)
+	\label{eq:C-continued}
+\end{align}
+ただし $j\geq 1$ である．
+第 1 項 $F(t)$ は，前節からこの帯の中で解析的である．
+ゆえに，この帯の中の $C(t)$ の特異点は，第 2 項の複素化された軌道 $q\bigl(E,0;\,t_{n,m}(0)-t\bigr)$ の極だけから生じる．
+
+帯の境界 $\mathrm{Im}\,t=\tfrac{T(E)}{4}(2j+1)$ は $C(t)$ の特異点ではない．
+境界では動く極が実軸上にあるが，\eqref{eq:pole-heights} から動かない極は実軸上に無い．
+したがって，積分路を動く極の周りで局所的に変形でき，積分は境界を越えて解析的である．
+
+
+
+%========================
+\section{相関関数の極}
+\label{sec:poles}
+%========================
+
+本節では，問題 3 を解く．
+前節の \eqref{eq:C-continued} から，$C(t)$ の特異点は第 2 項の極に限られる．
+非自明な事は 2 つある．
+第 1 に，第 2 項の $2j$ 個の項の極が互いに打ち消さない事である．
+第 2 に，どの軌道の極の対が $C(t)$ の極を作るかである．
+手順は次のとおりである．
+まず，第 2 項の極の位置を求める．
+次に，極の近くで係数を求め，零でない事を示す．
+続いて，結果を積分路の言葉で解釈する．
+最後に，$\mathrm{Im}\,t<0$ を扱う．
+
+\paragraph{極の位置}
+(S3) から，$q\bigl(E,0;\,t_{n,m}(0)-t\bigr)$ が発散するのは，引数が $q(E,0;\cdot)$ の極 $t_{n',m'}(0)$ に等しい時である．
+\eqref{eq:S3} を代入して，次を得る．
+\begin{align}
+	t
+	= t_{n,m}(0) - t_{n',m'}(0)
+	= \frac{T(E)}{2}\,(N+Mi)
+	\label{eq:C-poles}
+\end{align}
+ここで，軌道の極の添字の差を次で定めた．
+\begin{align}
+	N \equiv n-n',
+	\qquad
+	M \equiv m-m'
+	\label{eq:NM}
+\end{align}
+\eqref{eq:C-poles} の点の虚部は $\tfrac{T(E)}{2}M$ である．
+これが $j$ 番目の帯 \eqref{eq:strips} に入る条件は $M=j$ である．
+\eqref{eq:C-continued} の和は $0\leq m\leq j-1$ を走るので，$m'=m-j\leq -1$ である．
+以上から，$\mathrm{Im}\,t>0$ の特異点の候補は次の点に限られる．
+\begin{align}
+	t = \frac{T(E)}{2}\,(N+Mi),
+	\qquad
+	N\in\myint,
+	\quad
+	M\geq 1,
+	\quad
+	m\geq 0,
+	\quad
+	m'\leq -1
+	\label{eq:C-poles-range}
+\end{align}
+
+\paragraph{係数}
+点 $t_0\equiv\tfrac{T(E)}{2}(N+Mi)$ の近くで，\eqref{eq:C-continued} を $j=M$ として用いる．
+和の各項 $(n,m)$ について，$n'=n-N$，$m'=m-M$ の極が $t_0$ で発散する．
+(S4) から，その近くで次が成り立つ．
+\begin{align}
+	q\bigl(E,0;\,t_{n,m}(0)-t\bigr)
+	\simeq \frac{A_{n-N,\,m-M}}{t_{n,m}(0)-t-t_{n-N,\,m-M}(0)}
+	= \frac{-A_{n-N,\,m-M}}{t-t_0}
+	\label{eq:q-near-pole}
+\end{align}
+留数の積は，\eqref{eq:S4} から $(n,m)$ に依らない．
+\begin{align}
+	A_{n,m}\,A_{n-N,\,m-M}
+	= \bigl(-i\sqrt{2}\bigr)^2(-1)^{2n+2m-N-M}
+	= -2\,(-1)^{N+M}
+	\label{eq:AA}
+\end{align}
+\eqref{eq:q-near-pole} と \eqref{eq:AA} を \eqref{eq:C-continued} に代入する．和の項数は $2M$ である．
+\begin{align}
+	C(t)
+	&\simeq -\frac{2\pi i}{T(E)}\sum_{n=0}^{1}\sum_{m=0}^{M-1}
+	\frac{A_{n,m}\,A_{n-N,\,m-M}}{t-t_0}
+	\notag\\
+	&= -\frac{2\pi i}{T(E)}\cdot 2M\cdot\frac{-2\,(-1)^{N+M}}{t-t_0}
+	\notag\\
+	&= \frac{8\pi i\,M\,(-1)^{N+M}}{T(E)}\,\frac{1}{t-t_0}
+	\label{eq:C-residue}
+\end{align}
+$2M$ 個の項は同じ符号で足されるので，打ち消しは起きない．
+係数は零でないので，\eqref{eq:C-poles-range} の点は全て $C(t)$ の 1 位の極である．
+
+\paragraph{積分路による解釈}
+\eqref{eq:C-poles} は，$t_\ast$ の平面では，動く極 \eqref{eq:moving-poles} と動かない極 \eqref{eq:fixed-poles} が重なる条件である．
+$m\geq 0$ は，その動く極が実軸を越えて積分路を押し上げた事を意味する．
+$m'\leq -1$ は，\eqref{eq:pole-heights} から，その動かない極が実軸の上側にある事を意味する．
+すなわち，$C(t)$ の極は，押し上げられた積分路が下の動く極と上の動かない極に挟まれ，変形の余地を失う時に生じる．
+図 \ref{fig:contour}(c) がこの状況である．
+他の重なりは，2 つの極が積分路の同じ側にあるので，積分路を挟まない．これは \eqref{eq:C-poles-range} に $m\geq 0$，$m'\leq -1$ の対だけが現れる事と一致する．
+
+軌道の言葉では次のようになる．
+(S1) から，1 本の軌道 $q(E,t_\ast;t)$ の極 $t_{n,m}(t_\ast)$ と $t_{n',m'}(t_\ast)$ の差は $t_\ast$ に依らず，\eqref{eq:C-poles} に等しい．
+$m\geq 0$ の極は上半面，$m'\leq -1$ の極は下半面にある．
+ゆえに，$\mathrm{Im}\,t>0$ の $C(t)$ の極は，同じ軌道の上半面の極と下半面の極の対の，時刻の差の位置にある．
+
+\paragraph{$\mathrm{Im}\,t<0$}
+(S2) から，実の $t_\ast$ に対して $q(E,t_\ast;\bar{t})=\overline{q(E,t_\ast;t)}$ である．
+これを \eqref{eq:F-def} に用いると，$j=0$ の帯で $C(\bar{t})=\overline{C(t)}$ を得る．
+一致の定理から，この関係は解析接続した $C(t)$ の全体で成り立つ．
+したがって，$\mathrm{Im}\,t<0$ の極は \eqref{eq:C-poles-range} の点の複素共役であり，$M\leq -1$ に当たる．
+実軸上（$M=0$）は $j=0$ の帯に含まれるので，極は無い．
+
+
+
+%========================
+\section{結論}
+\label{sec:conclusion}
+%========================
+
+\ref{sec:setup} 節の 3 つの問題に対する結論をまとめる．
+\begin{enumerate}
+	\item $C(t)$ は複素の $t$ の全平面へ有理型関数として解析接続される．定義の積分 $F(t)$ が $C(t)$ に等しいのは，$j=0$ の帯 $|\mathrm{Im}\,t|<T(E)/4$ の中だけである
+	\item $j\geq 1$ の帯では，$C(t)$ は \eqref{eq:C-continued} で与えられる．特異部分は，複素化された軌道 $q\bigl(E,0;\,t_{n,m}(0)-t\bigr)$ の和である
+	\item $C(t)$ の極は $t=\tfrac{T(E)}{2}(N+Mi)$，$N\in\myint$，$M\in\myint\setminus\{0\}$ に限られ，全て 1 位である．$\mathrm{Im}\,t>0$ の極は，軌道の上半面の極（$m\geq 0$）と下半面の極（$m'\leq -1$）の対から生じる
+\end{enumerate}
+結論の強さは次のとおりである．
+1--3 は近似を含まず，\ref{sec:setup} 節の仮定 (S1)--(S4) と \eqref{eq:C-def} の下で成り立つ．
+\ref{sec:deform} 節の積分路の分解は，図 \ref{fig:contour} に基づく幾何的な議論であり，路の取り方を式で書き下してはいない．
+\mycomm{補足：\eqref{eq:C-continued} と \eqref{eq:C-residue} は，Claude が数値で確かめた．\eqref{eq:C-continued} の右辺は，$j=1,2,3$ の帯で論文の閉じた形と一致した．\eqref{eq:C-residue} の係数は，4 個の極で一致した．}
+
+論文 arXiv:2610.31700 との関係は次のとおりである．
+極の位置 $t=\tfrac{T(E)}{2}(n+mi)$，$m\neq 0$ と，極が 1 位である事は，論文の記述と一致する．
+\eqref{eq:C-continued} の和の式と \eqref{eq:C-residue} の係数は，論文に無い．
+
+\end{document}

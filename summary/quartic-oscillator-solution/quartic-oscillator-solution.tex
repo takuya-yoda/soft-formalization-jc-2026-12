@@ -1,0 +1,314 @@
+% quartic-oscillator-solution.md の主張の導出
+% 組版：このフォルダで latexmk -r ../latexmkrc quartic-oscillator-solution.tex
+\documentclass[11pt,a4paper,uplatex,dvipdfmx]{ujarticle}
+\usepackage{note-layout}
+
+\DeclareMathOperator{\cn}{cn}
+\DeclareMathOperator*{\Resi}{Res}
+
+\begin{document}
+\pagenumbering{arabic}
+
+%========================
+\section{設定と問題}
+\label{sec:setup}
+%========================
+
+quartic oscillator の古典解が複素時間のどこで発散するかを知るには，古典解の明示式を要する．
+非自明な事は 2 つある．
+第 1 に，エネルギーを定めた実解の全てが，1 つの式で尽くされる事である．
+第 2 に，その式を複素時間へ解析接続した時の，極の位置である．
+本節では，系と解くべき問題を定める．
+
+系は，ブロック \texttt{quartic-oscillator} の Hamiltonian で定める．
+\begin{align}
+	H(p,q) = \frac{p^2}{2} + \frac{q^4}{4}
+	\label{eq:hamiltonian}
+\end{align}
+ただし $q$ は座標，$p$ は共役運動量で，実解ではどちらも実数である．
+Hamilton の運動方程式は次である．
+\begin{align}
+	\dot{q} = \pdv{H}{p} = p,
+	\qquad
+	\dot{p} = -\pdv{H}{q} = -q^3
+	\label{eq:eom}
+\end{align}
+ただし $\dot{\ }$ は時刻 $t$ についての微分である．
+$H$ は $t$ を陽に含まないので，解に沿って保存する．その値を保存エネルギーと呼ぶ．
+\begin{align}
+	E \equiv H\bigl(p(t),q(t)\bigr) = \frac{\dot{q}^2}{2} + \frac{q^4}{4}
+	\label{eq:energy}
+\end{align}
+実解では $E\geq 0$ である．$E=0$ の実解は静止解 $q=p=0$ だけなので，以下では $E>0$ を仮定する．
+この時，実解は転回点 $q=\pm a$ の間を往復する．
+\begin{align}
+	a \equiv (4E)^{1/4}
+	\label{eq:amplitude}
+\end{align}
+ただし $a$ は \eqref{eq:energy} で $\dot{q}=0$ と置いて得る振幅である．
+
+問題は次の 3 つである．
+\begin{enumerate}
+	\item $E>0$ の実解の全てを，明示式で表す（\ref{sec:solution} 節）
+	\item 実解の周期を求め，実解を区別する変数の範囲を定める（\ref{sec:period} 節）
+	\item 実解を複素時間へ解析接続し，極の位置と位数を求める（\ref{sec:poles} 節）
+\end{enumerate}
+仮定は，\eqref{eq:hamiltonian}，$E>0$，解析力学の共通認識（Hamilton の運動方程式，エネルギーの保存，常微分方程式の解の一意性）である．
+道具は，\ref{sec:formulas} 節に挙げる楕円関数の一般公式である．
+
+
+
+%========================
+\section{楕円関数の一般公式}
+\label{sec:formulas}
+%========================
+
+\ref{sec:solution} 節以降の導出は，Jacobi の楕円関数 $\cn$ の性質だけを用いる．
+どの性質を用いたかを後で特定できるように，本節でそれらを列挙する．
+本節の公式は導出せず，一般公式として引用する．
+
+$\cn(u\,|\,k^2)$ は，変数 $u$ と parameter $k^2$ の関数である．
+ただし $k$ は modulus で，$0<k<1$ とする．
+完全楕円積分を次で定める．
+\begin{align}
+	K(k^2) \equiv \int_0^{\pi/2}\frac{\dd{\theta}}{\sqrt{1-k^2\sin^2\theta}},
+	\qquad
+	K'(k^2) \equiv K(1-k^2)
+	\label{eq:K}
+\end{align}
+用いる公式は次の 4 つである．
+\begin{description}
+	\item[(F1) 微分方程式] $\cn$ は $u$ の実軸上で実数値を取る解析関数で，次を満たす．
+	\begin{align}
+		\qty(\dv{u}\cn(u\,|\,k^2))^2
+		= \bigl(1-\cn^2(u\,|\,k^2)\bigr)\bigl(1-k^2+k^2\cn^2(u\,|\,k^2)\bigr),
+		\qquad
+		\cn(0\,|\,k^2) = 1
+		\label{eq:F1}
+	\end{align}
+	\item[(F2) 周期] $\cn$ の最小の実周期は $4K(k^2)$ である．さらに次の反周期性を持つ．
+	\begin{align}
+		\cn\bigl(u+2K\,|\,k^2\bigr) = -\cn(u\,|\,k^2),
+		\qquad
+		\cn\bigl(u+2iK'\,|\,k^2\bigr) = -\cn(u\,|\,k^2)
+		\label{eq:F2}
+	\end{align}
+	ただし $K$，$K'$ は $K(k^2)$，$K'(k^2)$ の略記である．
+	\item[(F3) 極] $\cn$ は $u$ の複素平面全体で有理型である．極は次の点に限られ，全て 1 位である．
+	\begin{align}
+		u_{n,m} = 2nK + (2m+1)\,iK',
+		\qquad n,m\in\myint
+		\label{eq:F3}
+	\end{align}
+	$u_{0,0}=iK'$ での留数は $-i/k$ である．
+	\item[(F4) 特殊値] parameter が $1/2$ の時，次が成り立つ．
+	\begin{align}
+		K\bigl(\tfrac12\bigr) = K'\bigl(\tfrac12\bigr) = \frac{\Gamma(1/4)^2}{4\sqrt{\pi}}
+		\label{eq:F4}
+	\end{align}
+	第 1 の等号は \eqref{eq:K} の $K'$ の定義から従う．
+\end{description}
+\mycomm{注意：(F1)--(F4) は文献と照合していない．Claude が数値で確かめたのは，これらを用いた結論 \eqref{eq:solution}，\eqref{eq:period}，\eqref{eq:poles} である．}
+
+
+
+%========================
+\section{古典解}
+\label{sec:solution}
+%========================
+
+本節では，問題 1 を解く．
+運動方程式 \eqref{eq:eom} を満たす関数を 1 つ見つけるだけでは足りず，それが $E>0$ の実解の全てを尽くす事を示す必要がある．
+手順は次のとおりである．
+まず，\eqref{eq:eom} を無次元の方程式に直す．
+次に，(F1) から $\cn$ がその方程式を満たす事を示す．
+最後に，解の一意性から，全ての実解がこの形に書ける事を示す．
+
+\paragraph{無次元化}
+\eqref{eq:eom} から $p$ を消去すると，$q$ の 2 階の方程式を得る．
+\begin{align}
+	\ddot{q} = -q^3
+	\label{eq:eom2}
+\end{align}
+振幅 $a$ で座標と時刻を測り直す．
+\begin{align}
+	q(t) = a\,x(u),
+	\qquad
+	u \equiv a\,(t-t_\ast)
+	\label{eq:rescale}
+\end{align}
+ただし $x$ は無次元の座標，$u$ は無次元の時刻，$t_\ast$ は時刻の原点を定める実定数である．
+\eqref{eq:rescale} を \eqref{eq:eom2} に代入すると，$\ddot{q}=a^3\,x''$ から次を得る．
+\begin{align}
+	x''(u) = -x(u)^3
+	\label{eq:eom-x}
+\end{align}
+ただし $'$ は $u$ についての微分である．
+
+\paragraph{$\cn$ が方程式を満たす事}
+parameter を $k^2=1/2$ に選び，$x(u)=\cn(u\,|\,\tfrac12)$ と置く．
+(F1) の \eqref{eq:F1} に $k^2=1/2$ を代入すると，次を得る．
+\begin{align}
+	x'^2 = \bigl(1-x^2\bigr)\,\frac{1+x^2}{2} = \frac{1-x^4}{2},
+	\qquad
+	x(0) = 1
+	\label{eq:first-order}
+\end{align}
+\eqref{eq:first-order} の第 1 式の両辺を $u$ で微分する．
+\begin{align}
+	2x'x'' = -2x^3x'
+	\label{eq:diff-first-order}
+\end{align}
+$x'\neq 0$ の点では，両辺を $2x'$ で割って \eqref{eq:eom-x} を得る．
+$x$ は定数でない解析関数なので，$x'$ の零点は孤立する．
+したがって，連続性から \eqref{eq:eom-x} は全ての $u$ で成り立つ．
+以上から，次の関数は \eqref{eq:eom2} の解である．
+\begin{align}
+	q(E,t_\ast;t)
+	= (4E)^{1/4}\,\cn\Bigl((4E)^{1/4}\,(t-t_\ast)\,\Big|\,\tfrac12\Bigr)
+	\label{eq:solution}
+\end{align}
+この解のエネルギーを確かめる．
+\eqref{eq:rescale} と \eqref{eq:first-order} を \eqref{eq:energy} に代入する．
+\begin{align}
+	\frac{\dot{q}^2}{2} + \frac{q^4}{4}
+	= \frac{a^4x'^2}{2} + \frac{a^4x^4}{4}
+	= \frac{a^4\bigl(1-x^4\bigr)}{4} + \frac{a^4x^4}{4}
+	= \frac{a^4}{4}
+	= E
+	\label{eq:energy-check}
+\end{align}
+最後の等号では \eqref{eq:amplitude} を用いた．
+したがって，\eqref{eq:solution} の保存エネルギーは $E$ である．
+
+\paragraph{全ての実解を尽くす事}
+エネルギー $E>0$ の任意の実解 $\bigl(q(t),p(t)\bigr)$ を取る．
+この解は，エネルギー殻 $H=E$ の上を動く．
+エネルギー殻は $(q,p)$ 平面の 1 本の閉曲線で，\eqref{eq:eom} の固定点 $q=p=0$ を含まない．
+したがって，解は閉曲線を周回し，ある時刻 $t_\ast$ に転回点 $(q,p)=(a,0)$ を通る．
+他方，\eqref{eq:solution} は $t=t_\ast$ で同じ初期値を持つ．
+実際，\eqref{eq:first-order} から $x(0)=1$，$x'(0)=0$ なので，$q(t_\ast)=a$，$p(t_\ast)=\dot{q}(t_\ast)=0$ である．
+同じ初期値を持つ \eqref{eq:eom} の解は一意なので，取った実解は \eqref{eq:solution} に等しい．
+
+以上で，$E>0$ の実解は全て \eqref{eq:solution} の形に書ける．
+
+
+
+%========================
+\section{周期と位相}
+\label{sec:period}
+%========================
+
+本節では，問題 2 を解く．
+\eqref{eq:solution} は $t_\ast$ を変数に持つが，異なる $t_\ast$ が同じ解を与えうる．
+実解を重複なく数えるには，$t_\ast$ の範囲を定める必要がある．
+そのために，まず解の周期を求める．
+
+(F2) から，$\cn(u\,|\,\tfrac12)$ の最小の実周期は $4K$ である．
+ただし以下では $K\equiv K(\tfrac12)$ と略記する．
+\eqref{eq:rescale} から，$u$ の周期 $4K$ は $t$ の周期 $4K/a$ に当たる．
+これに \eqref{eq:amplitude} と (F4) の \eqref{eq:F4} を代入して，周期を得る．
+\begin{align}
+	T(E)
+	= \frac{4K}{(4E)^{1/4}}
+	= \frac{\Gamma(1/4)^2}{\sqrt{\pi}\,(4E)^{1/4}}
+	\label{eq:period}
+\end{align}
+$T(E)$ は，\eqref{eq:solution} の $t$ についての最小の実周期である．
+
+次に $t_\ast$ の範囲を定める．
+\eqref{eq:solution} は $t-t_\ast$ だけの関数である．
+したがって，2 つの値 $t_\ast$，$t_\ast'$ が同じ解を与える条件は，$t_\ast-t_\ast'$ が解の周期である事，すなわち $T(E)$ の整数倍である事に等しい．
+ゆえに，$E>0$ の実解は次の範囲の $t_\ast$ と 1 対 1 に対応する．
+\begin{align}
+	0 \leq t_\ast < T(E)
+	\label{eq:phase-range}
+\end{align}
+$t_\ast$ は，解が転回点 $q=a$ を通る時刻であり，周期の位相を表す．
+
+
+
+%========================
+\section{複素時間での極}
+\label{sec:poles}
+%========================
+
+本節では，問題 3 を解く．
+実解は実の時刻では有界である．しかし，時刻を複素数に広げると発散しうる．
+非自明な事は，解析接続が一意に定まる事と，発散する点の位置である．
+手順は次のとおりである．
+まず，(F3) から解析接続と極の位置を得る．
+次に，極の位数を，楕円関数の公式を用いない局所展開で検算する．
+
+\paragraph{解析接続}
+(F3) から，$\cn(u\,|\,\tfrac12)$ は $u$ の複素平面全体で有理型である．
+$u$ は \eqref{eq:rescale} により $t$ の 1 次式なので，\eqref{eq:solution} の右辺は $t$ の複素平面全体で有理型である．
+この関数は実軸上で実解に一致する．
+一致の定理から，実解の解析接続はこの関数に限られる．
+以下では，この関数を同じ記号 $q(E,t_\ast;t)$ で表す．
+
+\paragraph{極の位置}
+(F3) の \eqref{eq:F3} と (F4) の $K'=K$ から，$u$ の平面での極は $u_{n,m}=2nK+(2m+1)\,iK$ である．
+これを \eqref{eq:rescale} で $t$ に直し，\eqref{eq:period} から従う $1/a=T(E)/(4K)$ を用いる．
+\begin{align}
+	t_{n,m}
+	&= t_\ast + \frac{u_{n,m}}{a}
+	= t_\ast + \frac{T(E)}{4K}\bigl[2nK + (2m+1)\,iK\bigr]
+	\notag\\
+	&= t_\ast + \frac{T(E)}{2}\Bigl[n + \Bigl(m+\frac12\Bigr)i\Bigr],
+	\qquad n,m\in\myint
+	\label{eq:poles}
+\end{align}
+$q(E,t_\ast;t)$ の極は \eqref{eq:poles} の点に限られる．
+$u$ と $t$ の関係は 1 次なので，極の位数は変わらず，全て 1 位である．
+極は，実軸方向の間隔が $T(E)/2$，虚軸方向の間隔が $T(E)/2$ の格子をなし，実軸から $T(E)/4$ だけずれている．
+したがって，実軸上に極は無い．
+
+\paragraph{検算：局所展開}
+極の位数と留数を，楕円関数の公式を用いずに \eqref{eq:eom2} から確かめる．
+極 $t_0$ の近くで，最も強い発散を次の形に置く．
+\begin{align}
+	q(t) \simeq \frac{c}{(t-t_0)^{\nu}}
+	\label{eq:local-ansatz}
+\end{align}
+ただし $\nu>0$ は極の位数，$c\neq 0$ は係数である．
+\eqref{eq:local-ansatz} を \eqref{eq:eom2} に代入し，両辺の最も強い発散を比べる．
+\begin{align}
+	\frac{\nu(\nu+1)\,c}{(t-t_0)^{\nu+2}} = -\frac{c^3}{(t-t_0)^{3\nu}}
+	\label{eq:local-balance}
+\end{align}
+冪の一致から $\nu+2=3\nu$，すなわち $\nu=1$ を得る．
+係数の一致から $2c=-c^3$，すなわち $c=\pm i\sqrt{2}$ を得る．
+これは，極が 1 位であるという (F3) の結論と一致する．
+留数も一致する．
+(F3) の留数 $-i/k$ は，$k=1/\sqrt{2}$ で $-i\sqrt{2}$ である．
+\eqref{eq:rescale} から $\cn$ の前の係数 $a$ と $\dd{t}=\dd{u}/a$ の係数 $1/a$ が打ち消すので，$t$ の平面での留数は $u$ の平面での留数に等しい．
+さらに (F2) の反周期性 \eqref{eq:F2} から，$n$ または $m$ を 1 つ増やすごとに留数の符号が反転する．
+\begin{align}
+	\Resi_{t=t_{n,m}} q(E,t_\ast;t) = (-1)^{n+m+1}\,i\sqrt{2}
+	\label{eq:residue}
+\end{align}
+これは局所展開の $c=\pm i\sqrt{2}$ と一致する．
+
+
+
+%========================
+\section{結論}
+\label{sec:conclusion}
+%========================
+
+\ref{sec:setup} 節の 3 つの問題に対する結論をまとめる．
+\begin{enumerate}
+	\item Hamiltonian \eqref{eq:hamiltonian} の，エネルギー $E>0$ の実解は，全て \eqref{eq:solution} で表される
+	\item 解の周期は \eqref{eq:period} の $T(E)$ である．実解は，\eqref{eq:phase-range} の範囲の位相 $t_\ast$ と 1 対 1 に対応する
+	\item 解は複素時間の全平面へ有理型関数として一意に解析接続される．極は \eqref{eq:poles} の $t_{n,m}$ に限られ，全て 1 位である
+\end{enumerate}
+結論の強さは次のとおりである．
+1--3 は近似を含まず，\ref{sec:setup} 節の仮定と \ref{sec:formulas} 節の公式 (F1)--(F4) の下で厳密である．
+適用範囲は $E>0$ の実解である．複素の初期値を持つ解は扱っていない．
+3 のうち，極が 1 位である事と留数の値は，\ref{sec:poles} 節の局所展開で (F3) と独立に確かめた．
+極の位置が $t_{n,m}$ に限られる事は，(F3) だけに依る．
+
+論文 arXiv:2610.31700 の quartic oscillator の解，周期，極の式は，\eqref{eq:solution}，\eqref{eq:period}，\eqref{eq:poles} で $t_\ast=0$ と置いた物に一致する．
+
+\end{document}

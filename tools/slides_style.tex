@@ -1,0 +1,93 @@
+% スライドの体裁．文字の大きさ・色・フォント・余白をここだけで定める．slides.md には書かない
+% slides.py が，pandoc の作る beamer の前文にこのファイルをそのまま差し込む
+%
+% 「%% pandoc-variable: 名前=値」の行は，slides.py が読んで pandoc の変数にする（文書クラスのオプションになる物）
+%% pandoc-variable: aspectratio=169
+%% pandoc-variable: fontsize=12pt
+%% pandoc-variable: classoption=t
+%% pandoc-variable: colorlinks=true
+%% pandoc-variable: urlcolor=sllink
+%% pandoc-variable: linkcolor=sltext
+% aspectratio は縦横比，fontsize は本文（階層 1）の大きさ，classoption=t は中身を上に寄せる指定（消すと上下の中央に置く）
+% colorlinks・urlcolor・linkcolor はリンクの色（色の名前は下の「色」で定める）
+
+% ---------- フォント ----------
+% 和文も欧文もヒラギノ角ゴ ProN（本文 W3，太字 W6．macOS に付属．他の機器では組めない）．斜体は無い
+% 機器によらず組めるようにする時は，下の hiragino-pron を haranoaji（原ノ味）に，\setsansfont の行を
+% \setsansfont{TeX Gyre Heros}[Scale=0.95] に変える（どちらも TeX Live に同梱）
+\usepackage{luatexja}
+\usepackage[hiragino-pron,deluxe,match]{luatexja-preset}
+\renewcommand{\kanjifamilydefault}{\gtdefault}
+\setsansfont{HiraKakuProN-W3}[BoldFont=HiraKakuProN-W6]
+% 数式は beamer に触らせず，セリフ体の数式フォントのまま出す
+\usefonttheme{professionalfonts}
+
+% ---------- 色 ----------
+\definecolor{sltext}{HTML}{1F2328}   % 本文・題
+\definecolor{slred}{HTML}{DC3C3D}    % [文字]{.red}
+\definecolor{slblue}{HTML}{1B64BE}   % [文字]{.blue}
+\definecolor{sllink}{HTML}{1B64BE}   % リンク
+\definecolor{slmuted}{HTML}{6B7280}  % 頁番号・表紙の所属と日付・箇条書きの印（階層 2）
+\definecolor{slrule}{HTML}{D0D7DE}   % 題の下の線
+
+\setbeamercolor{normal text}{fg=sltext,bg=white}
+\setbeamercolor{structure}{fg=sltext}
+\setbeamercolor{frametitle}{fg=sltext}
+\setbeamercolor{title}{fg=sltext}
+\setbeamercolor{author}{fg=sltext}
+\setbeamercolor{institute}{fg=slmuted}
+\setbeamercolor{date}{fg=slmuted}
+\setbeamercolor{itemize item}{fg=sltext}
+\setbeamercolor{itemize subitem}{fg=slmuted}
+
+% ---------- 文字の大きさ ----------
+% 本文（階層 1）は上の pandoc-variable の fontsize
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{author}{size=\large}
+\setbeamerfont{institute}{size=\normalsize}
+\setbeamerfont{date}{size=\normalsize}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}       % 階層 1
+\setbeamerfont{itemize/enumerate subbody}{size=\small}         % 階層 2
+\setbeamerfont{itemize/enumerate subsubbody}{size=\footnotesize}
+\newcommand{\slcenterfont}{\LARGE}       % ::: center
+\newcommand{\slnotefont}{\footnotesize}  % ::: note（階層 2 よりやや小さい）
+
+% ---------- 余白と部品 ----------
+\setbeamersize{text margin left=11mm,text margin right=11mm}
+\setbeamertemplate{navigation symbols}{}
+% 階層 1 の印は数式の黒丸で描く（ヒラギノの欧文の黒丸は小さすぎる）
+\setbeamertemplate{itemize item}{\raisebox{0.3ex}{\tiny$\bullet$}}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{itemize subsubitem}{--}
+\setlength{\leftmargini}{1.4em}
+\setlength{\leftmarginii}{1.4em}
+% pandoc は詰めた箇条書きに \tightlist を出す．階層 1 の項目の間は空け，階層 2 の項目の間は詰める
+\makeatletter
+\renewcommand{\tightlist}{%
+  \setlength{\parskip}{0pt}%
+  \ifnum\@itemdepth=1 \setlength{\itemsep}{0.4em}\else\setlength{\itemsep}{0.1em}\fi}
+\makeatother
+
+% 題：左寄せの太字と，その下の細い線．題の無いスライドには出ない
+\setbeamertemplate{frametitle}{%
+  \vspace{3mm}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+  \vspace{1.2mm}%
+  {\color{slrule}\hrule height 0.6pt}%
+  \vspace{-1.5mm}%  beamer が題の下に足す空きを詰める
+}
+
+% 頁番号：右下に「今の頁 / 全体」
+\setbeamertemplate{footline}{%
+  \hfill{\footnotesize\color{slmuted}\insertframenumber\,/\,\inserttotalframenumber}\hspace{5mm}\vspace{2.5mm}%
+}
+
+% ---------- 印（slides_filter.lua が使う） ----------
+% ::: center　上下左右中央．前後の \vfill で上下の中央に置く
+\newenvironment{slcenter}{\vfill\begin{center}\slcenterfont}{\end{center}\vfill}
+% ::: note　箇条書きの外の，やや小さめの地の文
+\newenvironment{slnote}{\par\medskip\slnotefont}{\par}
+% [文字]{.red}，[文字]{.blue}
+\newcommand{\slred}[1]{\textcolor{slred}{\bfseries #1}}
+\newcommand{\slblue}[1]{\textcolor{slblue}{\bfseries #1}}

@@ -1,0 +1,120 @@
+% bfss-common.md の添付「対応図」の原稿．手書きの下書き bfss-common-correnspondence-figure-draft.pdf の清書
+% 組版：このフォルダで latexmk -r ../latexmkrc bfss-common-correspondence-figure.tex
+% PNG：pdftoppm -png -r 300 -singlefile bfss-common-correspondence-figure.pdf bfss-common-correspondence-figure
+\documentclass[uplatex,dvipdfmx,tikz,border=10pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings,calc}
+
+\definecolor{probe}{RGB}{190,30,45}
+\definecolor{geom}{RGB}{40,40,40}
+\definecolor{soft}{RGB}{130,130,130}
+
+\tikzset{
+	geom/.style={draw=geom, line width=0.7pt, line cap=round, line join=round},
+	ring/.style={draw=soft, line width=0.5pt},
+	probe/.style={draw=probe, line width=1.0pt, line cap=round},
+	probedot/.style={circle, fill=probe, inner sep=1.6pt},
+	brane/.style={circle, draw=geom, fill=white, line width=0.6pt, inner sep=1.5pt},
+	string/.style={draw=soft, line width=0.5pt,
+		decorate, decoration={snake, amplitude=1.3pt, segment length=6pt}},
+	sing/.style={draw=geom, line width=0.7pt,
+		decorate, decoration={snake, amplitude=1.6pt, segment length=9pt}},
+	midarrow/.style={postaction={decorate, decoration={markings,
+		mark=at position #1 with {\arrow{Stealth[length=6pt,width=5pt]}}}}},
+	title/.style={font=\gtfamily\sffamily\large, anchor=base},
+	lab/.style={font=\gtfamily\sffamily\small},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+%========================
+% 左：Type IIA 超重力理論の D0 ブレーン解
+%========================
+\node[title] at (0.2,2.5) {Type IIA 超重力理論\ \ D0 ブレーン解};
+
+% 遠方の平坦な領域
+\draw[geom] (-3.1,0.0) -- (-1.3,1.4) -- (3.1,1.4) -- (2.3,0.0) -- cycle;
+
+% 喉．半径 r(s) = 0.30 + 0.45/(s+0.25)，s は深さ
+\fill[white] plot[domain=0.02:3.6,samples=60] ({-(0.30+0.45/(\x+0.25))},{0.7-\x})
+	-- plot[domain=3.6:0.02,samples=60] ({0.30+0.45/(\x+0.25)},{0.7-\x}) -- cycle;
+\draw[geom] plot[domain=0.02:3.6,samples=60] ({-(0.30+0.45/(\x+0.25))},{0.7-\x});
+\draw[geom] plot[domain=0.02:3.6,samples=60] ({0.30+0.45/(\x+0.25)},{0.7-\x});
+\foreach \s in {0.9,1.7,2.5,3.3} {
+	\pgfmathsetmacro{\r}{0.30+0.45/(\s+0.25)}
+	\draw[ring] (0,{0.7-\s}) ellipse [x radius=\r, y radius={0.27*\r}];
+}
+\node[lab, anchor=west] at (0.75,-2.6) {ブラックホール};
+
+% probe の軌道
+\draw[probe, midarrow=0.55, -{Stealth[length=7pt,width=6pt]}]
+	(2.75,1.2) .. controls (1.3,0.9) and (0.25,0.3) .. (0.12,-1.0)
+	.. controls (0.05,-1.8) and (0.0,-2.6) .. (0.0,-3.5);
+\node[probedot] at (2.75,1.2) {};
+\node[lab, anchor=south west, text=probe] at (2.8,1.3) {probe D0 ブレーン};
+
+% Penrose 図
+\begin{scope}[shift={(0,-6.3)}]
+	\draw[geom] (-1.5,-1.5) -- (-1.5,1.5);
+	\draw[geom] (1.5,-1.5) -- (1.5,1.5);
+	\draw[sing] (-1.5,1.5) -- (1.5,1.5);
+	\draw[sing] (-1.5,-1.5) -- (1.5,-1.5);
+	\draw[geom, line width=0.5pt] (-1.5,-1.5) -- (1.5,1.5);
+	\draw[geom, line width=0.5pt] (-1.5,1.5) -- (1.5,-1.5);
+	\draw[probe, midarrow=0.35, midarrow=0.8] (1.22,-0.47) -- (0.28,1.03);
+	\draw[probe, dashed, midarrow=0.4, midarrow=0.85] (-0.19,1.03) -- (-1.31,-0.09);
+\end{scope}
+
+%========================
+% 中央：対応
+%========================
+\node[lab, font=\gtfamily\sffamily\normalsize] at (5.6,-2.45) {対応};
+\draw[geom, {Stealth[length=7pt,width=6pt]}-{Stealth[length=7pt,width=6pt]}] (4.6,-2.9) -- (6.6,-2.9);
+
+%========================
+% 右：BFSS 行列模型
+%========================
+\node[title] at (10.6,2.5) {BFSS 行列模型};
+
+\begin{scope}[shift={(10.3,-2.9)}]
+	% 対角成分（D0 ブレーン）
+	\coordinate (i)  at (115:1.25);
+	\coordinate (j)  at (48:1.25);
+	\coordinate (a1) at (5:1.3);
+	\coordinate (a2) at (-38:1.2);
+	\coordinate (a3) at (-80:1.3);
+	\coordinate (a4) at (-125:1.25);
+	\coordinate (a5) at (-165:1.3);
+	\coordinate (a6) at (158:1.2);
+	\coordinate (b1) at (-0.25,0.2);
+	\coordinate (b2) at (0.4,-0.45);
+	\coordinate (b3) at (-0.5,-0.6);
+
+	% 非対角成分（弦）
+	\draw[string] (i) -- (b1);   \draw[string] (j) -- (b1);
+	\draw[string] (j) -- (a1);   \draw[string] (a1) -- (b2);
+	\draw[string] (b1) -- (b2);  \draw[string] (b2) -- (a2);
+	\draw[string] (a2) -- (a3);  \draw[string] (b2) -- (a3);
+	\draw[string] (b3) -- (a4);  \draw[string] (b3) -- (b1);
+	\draw[string] (a4) -- (a5);  \draw[string] (a5) -- (a6);
+	\draw[string] (a6) -- (i);   \draw[string] (a6) -- (b3);
+	\draw[string] (b3) -- (a3);  \draw[string] (a1) -- (a2);
+	\draw[string, draw=geom, line width=0.8pt] (i) -- (j);
+
+	\foreach \p in {i,j,a1,a2,a3,a4,a5,a6,b1,b2,b3} \node[brane] at (\p) {};
+
+	\node[anchor=south east] at ($(i)+(-0.05,0.05)$) {$x_{ii}$};
+	\node[anchor=south]      at ($(i)!0.5!(j)+(0.05,0.25)$) {$x_{ij}$};
+	\node[anchor=west]       at ($(j)+(0.12,-0.05)$) {$x_{jj}$};
+
+	% probe の軌道
+	\draw[probe, midarrow=0.55] (2.9,3.6) -- (40:1.75);
+	\draw[probe, dashed, midarrow=0.35, midarrow=0.8] (-52:1.75) -- (2.7,-4.1);
+	\node[probedot] at (2.9,3.6) {};
+	\node[lab, anchor=south, text=probe] at (2.9,3.75) {probe};
+	\node[anchor=west, text=probe] at (3.0,3.55) {$x_{11}$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

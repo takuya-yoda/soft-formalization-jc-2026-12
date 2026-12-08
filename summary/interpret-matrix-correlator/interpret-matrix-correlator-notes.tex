@@ -1,0 +1,265 @@
+% interpret-matrix-correlator.md の主張（解釈）に対する留保のまとめ
+% 組版：このフォルダで latexmk -r ../latexmkrc interpret-matrix-correlator-notes.tex
+\documentclass[11pt,a4paper,uplatex,dvipdfmx]{ujarticle}
+\usepackage{note-layout}
+
+% 論文の該当箇所
+\newcommand{\where}[1]{\par\smallskip\noindent\textbf{該当箇所}：#1\par}
+\newcommand{\q}[1]{``#1''}
+
+\begin{document}
+\pagenumbering{arabic}
+
+\begin{center}
+	{\Large 行列模型の相関関数の解釈に対する留保}
+\end{center}
+
+%========================
+\section{目的と範囲}
+\label{sec:intro}
+%========================
+
+ブロック \texttt{interpret-matrix-correlator} は，主論文 \cite{Dodelson} の結果を次の 2 つの主張として解釈する．
+\begin{enumerate}
+	\item[(A)] 行列模型の相関関数 $C(t)$ の複素極には，probe D0 ブレーンの複素軌道（ブラックホールの外→内→外の軌道）の情報が，何らかの形で取り込まれている
+	\item[(B)] 有限 $N$ の効果により $C(t)$ の極は $\Delta t\sim N^{-1/2}$ 程度ぼやける．これは模型によらず普遍的に起き，量子重力効果による特異点解消を表している
+\end{enumerate}
+どちらも，行列模型の計算結果そのものではなく，それを重力の言葉へ読み替えた解釈である．
+非自明な事は，読み替えのどの段に飛躍があるかである．
+本ノートでは，飛躍を留保として項目に分け，(A) に関わる物を \ref{sec:A} 節，(B) に関わる物を \ref{sec:B} 節に並べる．
+各項目は小節とし，題を留保の要約とする．各項目に，論文の該当箇所を記す．
+
+範囲と規約は次のとおりである．
+留保は，論文が自ら述べている事，および論文の記述から直接読み取れる事に限る．
+該当箇所は，論文 v1 の節番号と，その節の中での段落の番号（図と式を除いて数える），図番号，式番号で示す．
+引用符の中は論文の原文である．
+標準的な辞書は，ブロック \texttt{bfss-common} の添付 \texttt{bfss-common-correspondence-brief.pdf} を指す．
+
+%========================
+\section{主張 (A)：複素極と probe D0 ブレーンの複素軌道}
+\label{sec:A}
+%========================
+
+主張 (A) は，次の読み替えを順に行う．
+行列模型の計算（高温の古典統計）→ 極に対応する固有値の複素軌道 → probe D0 ブレーンの軌道 → ブラックホールの内部を通る軌道．
+本節では，各段の飛躍を挙げる．
+
+\subsection{計算した高温領域は，重力側で幾何的な描像が使えない領域である}
+
+論文は，相関関数を計算できるように，行列模型が古典統計力学になる高温極限をとる．
+標準的な辞書では，高温は地平面での曲率が弦のスケールを超える領域で，超重力理論の解（計量，地平面，測地線）は使えない．
+したがって，極を「ブラックホールの近くの軌道」と読む時，その幾何は辞書からは与えられない．
+論文もこの事を認め，この領域を holographic regime の外と呼ぶ．
+\where{
+	1 節 6 段落：\q{Since the high-temperature limit is very stringy \ldots it yields a controlled setting for studying complex-time singularities away from the holographic regime.}
+	4 節冒頭：\q{\ldots at low temperatures describes a black hole in Einstein gravity. \ldots We are interested in the opposite high-temperature limit, which we can think of as a black hole with order-one string scale.}
+	6 節 1 段落：\q{\ldots far beyond the regime where one might expect a classical geometric description to apply.}
+}
+
+\subsection{計算した模型は BFSS 行列模型そのものではない}
+
+D0 ブレーンとの対応が知られているのは，フェルミオンを含みゲージ化された，質量項の無い 9 行列の模型である．
+論文が計算するのは，1 行列模型（3 節）と，ボソン的でゲージ化されていない $d$ 行列模型（4 節）である．
+後者の相関関数の計算は $d=2$ で，質量項を持つ（$\lambda/(\beta m^4)=1$）．
+ゲージ化の有無が解析を変えないという点は，論文では述べられるだけで，示されていない．
+\where{
+	4 節冒頭，式 (4.1) の直後：\q{For $d=9$ and $m=0$ this is the bosonic sector of the ungauged BFSS matrix model \ldots The gauge field is nondynamical and will not substantially change the analysis.}
+	4.2 節 1 段落：\q{\ldots specializing to the simplest nontrivial case of two matrices $X$ and $Y$.}
+	図 16 の説明：\q{\ldots in the two-matrix model at $\lambda/(\beta m^4)=1$ \ldots}
+}
+
+\subsection{D ブレーンによる解釈は，ブラックホールを記述しない 1 行列模型で述べられている}
+
+固有値を probe D ブレーンと読む議論（3.3 節）は，1 行列模型の極について行われる．
+1 行列模型は古典的に可積分で，論文自身がブラックホールを記述しないと述べる．
+カオス的な多行列模型へ議論が拡がる根拠は，probe 極限が行列力学の頑健な性質であるという期待である．
+\where{
+	3.3 節 8 段落：\q{Since the one-matrix model is classically integrable, it does not describe a black hole. Nevertheless the probe limit is a robust feature of matrix mechanics, so the analysis should generalize to chaotic systems as well.}
+}
+
+\subsection{多行列模型で無限遠へ逃げる物は，1 つの固有値ではなく 2 つの D ブレーンの束縛状態である}
+
+主張 (A) の probe D0 ブレーンは，無限遠へ逃げる 1 つの固有値である．
+これは 1 行列模型での安定な特異配位である．
+BFSS 行列模型に近い多行列模型では，極の近くで行列は可換になれず，$d=2$ で安定な配位は $2\times 2$ のブロックである．
+論文はこれを，開弦で結ばれた 2 つの D ブレーンの複合粒子と読む．この束縛状態は，1 つの固有値には無い内部の形のモードを持つ．
+したがって，1 つの probe D0 ブレーンの軌道という描像は，多行列模型ではそのままは成り立たない．
+\where{
+	4.1 節 1 段落：\q{In the one-matrix case, the only singular configuration with no growing perturbations consists of a single eigenvalue running off to infinity. More general models admit a wider variety of stable scattering states. \ldots In particular, the matrices cannot commute near the pole.}
+	4.1 節 2 段落：\q{\ldots the only stable configuration is the spin-$1/2$ representation. We can think of this two-by-two block as a composite particle formed out of two D-branes connected by open strings.}
+	4.1 節 3 段落：\q{In contrast to a single eigenvalue, this bound state has internal shape modes \ldots}
+}
+
+\subsection{固有値を動径方向とみなす同定は図式的である}
+
+主張 (A) は，無限遠へ逃げる固有値の位置を，重力側の動径座標と同定する．
+論文はこの同定を図式的な物と断り，この模型に局所的なバルクの記述があるとは期待していない．
+\where{
+	3.3 節 1 段落：\q{Although we do not expect a local bulk description in this model, we can schematically identify the probe eigenvalue as an emergent radial direction, so that the singularities in complex time describe boundary-to-boundary scattering.}
+}
+
+\subsection{行列側の軌道に，地平面や特異点に当たる物は同定されていない}
+
+主張 (A) の「外→内→外」は，地平面を越えて特異点で跳ね返る bouncing geodesic（図 1(a)）の性質である．
+行列側で論文が与える軌道は，固有値が無限遠から来て，固有値分布の端 $|x|=a$ をかすめ，無限遠へ帰る軌道である．
+この軌道のどこが地平面や特異点に当たるかは，論文に書かれていない．
+両者を結ぶのは，「どちらも複素時間を経る散乱である」という類推である．
+\where{
+	1 節 4 段落：\q{\ldots the bouncing geodesic in Figure 1a crosses horizons, so its net elapsed time is complex. In the same way, a bounded classical trajectory can reach infinity at a finite complex time.}
+	3.3 節 2 段落：\q{The singularity at $t=i\beta_0/2$ then corresponds to the scattering trajectory in Figure 3a, where an eigenvalue propagates from infinity, grazes the edge $|x|=a$, and then returns to infinity.}
+}
+
+\subsection{散乱核と重力側の散乱の対応は，AdS ブラックホールでの議論からの一般化である}
+
+論文が散乱核に与えるブラックホールの解釈は，AdS ブラックホール上の伝播を，純粋な AdS からのポテンシャル散乱とみなす議論による．
+D0 ブレーンのブラックホールの上で bouncing geodesic や遷移核を計算した結果は，論文に無い．
+散乱核は，その遷移核を，重力の記述を持たない系へ「一般化した物」として導入される．
+\where{
+	2.2 節 6 段落：\q{Let us think about propagation on an $\text{AdS}_D$ black hole as a potential scattering problem \ldots Therefore the scattering kernel $S$ generalizes the transition operator $\mathcal{T}$ to systems without a holographic description.}
+}
+
+\subsection{相関関数の演算子に対応する物は，測地線でも probe D0 ブレーンでもなく折れた弦である}
+
+論文が計算する相関関数は，随伴表現の演算子 $\mathrm{Tr}(X(t)X(0))$ の物である．
+論文は，この演算子に対応する重力側の軌道は折れた弦（folded string）になると注記する．
+したがって，図 1(a) の測地線の描像と，図 1(b) の probe D0 ブレーンの描像は，計算した相関関数にそのままは当たらない．
+\where{
+	図 1 の説明：\q{In our computation, we study an adjoint correlator, so the trajectory would be a folded string.}
+}
+
+\subsection{planar 極限の極は，1 つではなく有限の割合の固有値の発散による}
+
+probe の描像は，1 つの固有値だけが無限遠へ逃げる事に基づく．
+しかし，1 つの固有値の発散は相関関数に $1/N$ しか寄与しない．
+planar 極限の極を説明するには，有限の割合の固有値が無限遠へ向かう必要がある．
+論文は，無限遠の近くでは密度が下がるので各固有値を probe として扱える，と補うが，これは定性的な議論である．
+\where{
+	3.3 節 3 段落：\q{Since a singularity in a single eigenvalue contributes $1/N$ to the correlator, the planar singularity in the correlator is explained by not just one eigenvalue diverging, but a finite fraction of the eigenvalues rolling to infinity. However, as these eigenvalues approach infinity, the density becomes sufficiently low \ldots we can treat each one in the probe approximation.}
+}
+
+\subsection{虚軸から外れた極と軌道の対応は定性的である}
+
+虚軸上の極 $t=i\beta_0/2$ には具体的な軌道が与えられる．
+虚軸から外れた極については，quartic oscillator の極の格子が probe と熱浴の相互作用で変形した物，という定性的な説明に留まる．
+極の位置を軌道から定量的に再現してはいない．
+2 行列模型では，虚軸から外れた極はモーメント展開から求まらず，散乱核の局在だけから読まれ，第 1 シートに限られる．
+\where{
+	3.3 節 1 段落：\q{We can then think of the singularities in Figure 9 as an approximate quartic oscillator lattice, with deformations mediated by probe-bath interactions.}
+	3.3 節 2 段落：\q{\ldots so we expect the off-axis singularities to be shifted upwards in the complex plane. This gives a qualitative explanation of Figure 9.}
+	4.2 節 3 段落：\q{\ldots we were not able to estimate off-axis singularities of correlation functions from the moment method.}
+	図 16 の説明：\q{We only include singularities on the first sheet.}
+}
+
+\subsection{極が高温極限の人工物でない事は，確立していない}
+
+主張 (A) は，高温極限で見つけた極を，一般の温度のブラックホールの性質として読む．
+論文は，極が高温極限の人工物であるという懸念を自ら挙げる．
+それに対して示されるのは，零温度の模型でのブートストラップによる原理の確認であり，有限温度の扱いは将来の仕事に残されている．
+\where{
+	5 節 1 段落：\q{The reader might be worried that the complex-time singularities we have identified are an artifact of this limit. \ldots In order to give a proof of principle \ldots we will study the zero-temperature problem. We will also present results on the finite-temperature case, but leave the full treatment to future work.}
+}
+
+%========================
+\section{主張 (B)：有限 $N$ でのぼやけと量子重力}
+\label{sec:B}
+%========================
+
+主張 (B) は，次の読み替えを順に行う．
+有限 $N$ の数値計算 → 極が幅 $\Delta t\sim N^{-1/2}$ でぼやける → それは普遍的である → それは量子重力効果による特異点の解消である．
+本節では，各段の飛躍を挙げる．
+
+\subsection{ぼやけを直接見ているのは，相関関数ではなく散乱核である}
+
+複素時間の相関関数は，有限 $N$ では直接には数値計算できない．
+論文が有限 $N$ で計算するのは散乱核で，large $N$ でそれが孤立した点へ局在する事を見ている．
+散乱核と相関関数を結ぶ式 (2.17) は，特異な部分についての関係である．
+したがって，「$C(t)$ の極がぼやける」は，散乱核の振る舞いから読み替えた言明である．
+\where{
+	3.3 節 3 段落：\q{Note that it is essential to use the scattering kernel for this computation; as explained in Section 2, the complex-time correlator cannot be simulated directly.}
+	2.2 節，式 (2.15)--(2.17)．図 11，図 12
+}
+
+\subsection{幅 $N^{-1/2}$ の根拠は，模型ごとに強さが異なる}
+
+幅 $N^{-1/2}$ を散乱核で直接示した図は，質量の無い 1 行列模型の $t=i\beta_0/2$ の極だけである（図 12）．
+2 行列模型での根拠は，モーメントの planar 展開が $k^4\sim N^2$ で破れる事である（図 17）．これは，Monte Carlo で求めたモーメントに genus 展開を当てはめた結果である．
+全ての genus で極の冪が $4g+1$ になるという式は，論文が予想（conjecture）と呼ぶ物で，非 planar の係数が大きい $k$ で平らになるという期待に基づく．
+\where{
+	図 12 の説明：\q{At large $N$, we see that the smoothing timescale is $\Delta T\sim N^{-1/2}(\beta/\lambda)^{1/4}$.}
+	3.3 節 4 段落：\q{\ldots where $\mu_{2k,2j}$ for $j>0$ is expected to plateau at large $k$.}
+	3.3 節 6 段落：\q{The large-$k$ asymptotics of the moments lead to a remarkable conjecture which holds to all orders in the genus expansion.}
+	4.2 節 3 段落：\q{Performing a Monte Carlo simulation of the moments, we find that the planar limit again breaks down at a scale $k^4\sim N^2$ (see Figure 17).}
+}
+
+\subsection{ぼやけの普遍性は，未解決の問いである}
+
+主張 (B) は，ぼやけが模型によらず普遍的に起きると述べる．
+論文は，1 行列模型，2 行列模型，零温度の SYK 模型と 1 行列量子力学で同じスケールを見た事から，普遍的な機構を示唆する．
+しかし，その機構は未解決の問いとして残され，高次元の場の理論で普遍的かどうかも問いの形で書かれている．
+\where{
+	4.2 節 3 段落：\q{This points to a universal mechanism behind the singularity resolution, which we leave as an open question.}
+	6 節 3 段落：\q{In particular, is the $N^{-1/2}$ smoothing scale universal?}
+}
+
+\subsection{幅 $N^{-1/2}$ は，D ブレーンの描像に固有ではない}
+
+論文は，幅 $N^{-1/2}$ を，作用が $N$ に比例する probe D ブレーンの位置の揺らぎと読む．
+しかし同じ幅は，D ブレーンの記述を持たない SYK 模型でも現れる．
+そこでは，作用が $N$ に比例する理由はベクトル的な系である事で，D ブレーンではない．
+したがって，幅 $N^{-1/2}$ は「作用が $N$ に比例する古典的な記述がある」事の帰結であり，D ブレーンの揺らぎという読み方を選び出す証拠ではない．
+\where{
+	3.3 節 4 段落：\q{Since the probe D-brane action scales like $N$, the smoothing scale $\Delta t\sim N^{-1/2}$ represents the scale on which the D-brane coordinates fluctuate.}
+	3.4 節 1 段落：\q{It is instructive to identify the relevant smoothing scales in other models, where the scattering trajectories need not correspond to escaping branes.}
+	同じ段落：\q{This scaling is due to the vector-like nature of the system, rather than an underlying D-brane description. We therefore again expect a smoothing scale $N^{-1/2}$.}
+}
+
+\subsection{$1/N$ 補正を量子重力効果と読むのは，辞書が使える領域の外への延長である}
+
+ぼやけを量子重力効果と読む根拠は，「ホログラフィーでは有限 $N$ の効果は量子重力補正に当たる」という一般論である．
+論文の計算は，高温の古典統計力学での有限 $N$ の効果である．
+標準的な辞書で $1/N^2$ 展開が弦のループ補正に当たる事は，辞書の全体と同じく，\ref{sec:A} 節の最初の留保に従う．
+すなわち，幾何が使えない領域で，「特異点」と「その解消」が重力側の何を指すかは定まっていない．
+論文も，この点を定式化する事を残された問題として挙げる．
+\where{
+	1 節 5 段落：\q{In holography, finite-$N$ effects correspond to quantum gravity corrections.}
+	3.3 節 3 段落：\q{At finite $N$, the probe approximation breaks down, and we expect the singularities to be resolved. This is a quantum effect in the bulk description.}
+	6 節 1 段落：\q{In particular, we would like to formulate precisely what it means to ask about the fate of the black hole horizon and singularity in string theory and quantum gravity, where a local spacetime metric need not be an adequate description.}
+}
+
+\subsection{弦的な補正だけで特異点が解消する例と，緊張関係にある}
+
+主張 (B) は，特異点の解消に量子重力効果（有限 $N$）が本質的であると読む．
+論文は，$SL(2,\mathbf{R})/U(1)$ ブラックホールでは bouncing geodesic の特異点が $\alpha'$ 効果だけで解消する事を挙げ，自らの結果と緊張関係にあると述べる．
+論文は，その例には明らかな境界の量子力学が無いので直接の矛盾ではないとするが，緊張は解かれていない．
+\where{
+	6 節 2 段落：\q{This is in tension with our results, since we found that quantum gravity played an essential role in smoothing the singularities. However, there is no direct contradiction, since the $SL(2,\mathbf{R})/U(1)$ black hole is asymptotically flat, so that there is no obvious quantum-mechanical boundary dual.}
+}
+
+\subsection{有限 $N$ の相関関数は，極がぼやけるだけでなく $t=0$ で非解析的になる}
+
+主張 (B) の「極が幅 $\Delta t$ でぼやける」は，極の近くだけが変わるという描像である．
+論文は，$N$ を固定して次数 $k\to\infty$ とすると，モーメント展開の収束半径が 0 になる事を見出している．
+すなわち，カノニカル集団の有限 $N$ の相関関数は原点で非解析的で，散乱核の台は $T=0$ まで伸びる．
+これは指数関数的に稀な高エネルギーの初期条件による効果で，重力側の対応物は論文に書かれていない．
+\where{
+	3.3 節 7 段落：\q{In the strict $k\to\infty$ limit with $N$ held fixed, we found that the ratio $\mu_{2k}/(2k)!$ grows factorially. This implies that the moment expansion (3.4) has zero radius of convergence, so that the correlator is nonanalytic at the origin. \ldots We can think of this singularity in terms of exponentially rare high-energy initial conditions.}
+}
+
+%========================
+\section{まとめ}
+\label{sec:summary}
+%========================
+
+留保を合流させる．
+主張 (A) について，行列模型の側で確かな事は，高温の古典的な行列模型の相関関数に複素極があり，それが固有値の複素軌道の発散時刻と結び付く事である．
+それを probe D0 ブレーンがブラックホールの内部を通る軌道と読む段は，\ref{sec:A} 節の留保のとおり，辞書が使える領域の外での類推である．
+主張 (B) について，行列模型の側で確かな事は，質量の無い 1 行列模型の散乱核が幅 $N^{-1/2}$ で局在し，2 行列模型のモーメントの planar 展開が $k^4\sim N^2$ で破れる事である．
+それを普遍的な現象と読む段と，量子重力効果による特異点の解消と読む段は，\ref{sec:B} 節の留保のとおり，論文自身が問いとして残している．
+したがって，ブロックの主張が「何らかの形で取り込まれている」と弱く述べている事は，論文の記述の強さに合っている．
+一方，主張 (B) の「模型によらず普遍的に起き」と「量子重力効果による特異点解消を表している」は，論文の記述より強い．
+
+\begin{thebibliography}{9}
+	\bibitem{Dodelson} M.~Dodelson, H.~W.~Lin, H.~Xie, J.~Yeh, ``Matrix scattering and the black hole interior,'' arXiv:2610.31700v1.
+\end{thebibliography}
+
+\end{document}
