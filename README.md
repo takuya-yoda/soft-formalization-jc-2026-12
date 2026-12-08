@@ -10,10 +10,12 @@
 | 見たい物 | 場所 | 見方 |
 |---|---|---|
 | 発表スライド | [out/slides/slides.pdf](out/slides/slides.pdf) | GitHub 上でそのまま開ける |
-| 依存図 | [out/graph.html](out/graph.html) | このリポジトリをクローンして，手元のブラウザで開く（GitHub 上では HTML のソースが出る） |
+| 依存図 | [https://takuya-yoda.github.io/soft-formalization-jc-2026-12/out/graph.html](https://takuya-yoda.github.io/soft-formalization-jc-2026-12/out/graph.html) | ブラウザでそのまま開ける（GitHub Pages）．正本は `out/graph.html` |
 | このリポジトリへの QR コード | [qr.png](qr.png)（[SVG](qr.svg)） | 開いてスクリーンに映す |
 
 依存図は，論文の内容を 13 個のブロックに分け，どのブロックがどのブロックを前提にするかを線で結んだ図です．ブロックの色は属性（共通認識・定義・結果・解釈）を，丸印の色は確度（未検証・手計算や数値計算・文献や定義との一致）を表します
+
+手元で見る時は，クローンして `out/graph.html` をブラウザで開きます
 
 ```bash
 git clone https://github.com/takuya-yoda/soft-formalization-jc-2026-12.git
@@ -73,6 +75,7 @@ open out/graph.html        # macOS．他の OS ではブラウザで out/graph.h
 
 ```
 ├── README.md                    この文書
+├── .nojekyll                   GitHub Pages が Jekyll の変換をしないための空のファイル
 ├── qr.png, qr.svg               このリポジトリへの QR コード
 ├── summary/                     正本：論文のまとめ
 │   ├── <ブロック名>/<ブロック名>.md   1 フォルダ 1 ブロック．添付（.png・.pdf・.tex）も同じフォルダに置く
